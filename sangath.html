@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sangath · Print Design · Krishna</title>
+<meta name="description" content="Sangath, a print design project by Krishna: from the mosaic floor of B.V. Doshi's studio to a 1 × 1 metre print, its colourways and products.">
+<style>
+@font-face{font-family:Poppins;font-style:normal;font-weight:300;font-display:swap;src:url(fonts/poppins-latin-300-normal.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-style:italic;font-weight:300;font-display:swap;src:url(fonts/poppins-latin-300-italic.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/poppins-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/poppins-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/poppins-latin-600-normal.woff2) format('woff2')}
+
+:root{
+  --bg:#E6E1D8;            /* site background */
+  --cover:#E8E79E;         /* yellow of the book cover */
+  --blue:#4C6898;          /* title blue of the book cover (= palette #4D6898) */
+  --blue-d:#3a5381;
+  --ink:#2a2723; --ink2:#6b665e; --line:rgba(42,39,35,.16);
+  --arrow:var(--blue);
+  --font:"Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --gutter:clamp(18px,4vw,60px);
+}
+*{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; background:var(--bg); overflow-x:clip; }
+body{ margin:0; font-family:var(--font); color:var(--ink); background:var(--bg); -webkit-font-smoothing:antialiased; }
+img{ max-width:100%; height:auto; display:block; }
+a{ color:inherit; }
+button{ font-family:var(--font); }
+
+/* ---------- nav (same as the portfolio) ---------- */
+#nav{ position:fixed; top:0; left:0; right:0; z-index:60; display:flex; justify-content:space-between; align-items:center; padding:12px clamp(16px,3vw,40px);
+  background:rgba(230,225,216,.94); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); transform:translateY(-100%); transition:transform .4s ease; }
+#nav.on{ transform:none; }
+#nav .me{ display:flex; align-items:center; gap:8px; text-decoration:none; font:500 16px var(--font); }
+#nav .links{ display:flex; gap:clamp(16px,3vw,34px); }
+#nav .links a{ position:relative; text-decoration:none; font:400 15px/1 var(--font); padding:6px 4px; }
+#nav .links a svg{ position:absolute; left:-10px; top:-3px; width:calc(100% + 20px); height:calc(100% + 6px); pointer-events:none; overflow:visible;
+  fill:none; stroke:var(--c); stroke-width:1.6; stroke-linecap:round; stroke-dasharray:240; stroke-dashoffset:240; transition:stroke-dashoffset .45s ease; }
+#nav .links a:hover svg{ stroke-dashoffset:0; }
+  /* projects dropdown */
+  #nav .links{ align-items:center; }
+  #nav .dd{ position:relative; }
+  #nav .dd-btn{ position:relative; display:flex; align-items:center; gap:6px; border:0; background:none; color:inherit; cursor:pointer; font:400 15px/1 var(--font); padding:6px 4px; }
+  #nav .dd-btn svg.r{ position:absolute; left:-10px; top:-3px; width:calc(100% + 20px); height:calc(100% + 6px); pointer-events:none; overflow:visible;
+    fill:none; stroke:var(--c); stroke-width:1.6; stroke-linecap:round; stroke-dasharray:240; stroke-dashoffset:240; transition:stroke-dashoffset .45s ease; }
+  #nav .dd-btn:hover svg.r, #nav .dd.open svg.r, #nav .dd-btn.cur svg.r{ stroke-dashoffset:0; }
+  #nav .caret{ width:9px; height:9px; transition:rotate .3s ease; }
+  #nav .dd.open .caret{ rotate:180deg; }
+  #nav .dd-menu{ position:absolute; top:calc(100% + 12px); left:50%; translate:-50% -6px; min-width:150px; display:flex; flex-direction:column; padding:8px 0;
+    background:#E6E1D8; box-shadow:0 14px 30px -14px rgba(0,0,0,.35), 0 0 0 1px rgba(0,0,0,.06); opacity:0; visibility:hidden; transition:opacity .25s ease, translate .25s ease, visibility .25s; }
+  #nav .dd.open .dd-menu{ opacity:1; visibility:visible; translate:-50% 0; }
+  #nav .dd-menu a{ padding:10px 20px; font:400 14px/1.2 var(--font); color:#2a2723; text-decoration:none; text-shadow:none; letter-spacing:.02em; }
+  #nav .dd-menu a:hover, #nav .dd-menu a:focus-visible{ background:rgba(0,0,0,.05); outline:none; }
+  #nav .dd-menu a.dd-sub{ padding:6px 20px 6px 32px; font-size:13px; color:#6b665e; white-space:nowrap; }
+
+
+/* ---------- shared section type ---------- */
+.sec{ padding:clamp(80px,10vw,140px) var(--gutter) 0; }
+.sec:last-of-type{ padding-bottom:clamp(80px,10vw,130px); }
+.h{ margin:0; text-align:center; font:600 clamp(28px,3.6vw,46px)/1.05 var(--font); letter-spacing:.06em; text-transform:uppercase; color:var(--blue); }
+.sub{ margin:12px 0 0; text-align:center; font:500 clamp(11.5px,1vw,13px)/1.4 var(--font); letter-spacing:.18em; text-transform:uppercase; color:var(--ink); }
+.note{ margin:8px 0 0; text-align:center; font:300 13px/1.5 var(--font); color:var(--ink2); }
+.dim{ font:300 12px/1.4 var(--font); color:var(--ink2); text-align:center; margin-top:10px; letter-spacing:.02em; }
+.wrap{ max-width:1200px; margin:0 auto; }
+.rv{ opacity:0; transform:translateY(22px); transition:opacity .9s ease, transform .9s ease; }
+.rv.in{ opacity:1; transform:none; }
+
+/* painted arrow (drawn for this site: a soft, hand-painted triangle) */
+.arr{ width:46px; height:46px; padding:0; border:0; background:none; cursor:pointer; color:var(--arrow); transition:transform .25s ease, color .25s; flex:none; }
+.arr svg{ width:100%; height:100%; display:block; overflow:visible; }
+.arr:hover{ transform:scale(1.1); color:var(--blue-d); }
+.arr:focus-visible{ outline:2px solid var(--blue); outline-offset:4px; border-radius:50%; }
+.arr.next svg{ transform:scaleX(-1); }
+.arr:disabled{ opacity:.25; cursor:default; transform:none; }
+
+/* ================= 0 · landing: the book cover ================= */
+#cover{ position:relative; height:100vh; height:100svh; min-height:520px; background:var(--cover); overflow:hidden; }
+.ct{ position:absolute; margin:0; font:600 clamp(17px,2.55vw,40px)/1 var(--font); letter-spacing:.2em; color:var(--blue); text-transform:uppercase; }
+.ct.tl{ left:6.6%; top:6.7%; } .ct.tr{ right:calc(6.6% - .2em); top:6.7%; }
+.cover-q{ position:absolute; left:50%; translate:-50% 0; bottom:72px; margin:0; width:max-content; max-width:min(20em,84vw); text-align:center; font:300 clamp(12px,1.05vw,15px)/1.55 var(--font); color:var(--blue); }
+.cover-q cite{ display:block; font-style:normal; margin-top:6px; font-weight:400; }
+.cover-hint{ position:absolute; left:6.6%; bottom:6.5%; margin:0; font:400 clamp(10px,.8vw,12px)/1.4 var(--font); letter-spacing:.18em; text-transform:uppercase; color:var(--blue); opacity:.7; transition:opacity .6s; }
+#cover.walking .cover-hint{ opacity:0; }
+.cover-down{ position:absolute; left:50%; bottom:22px; translate:-50% 0; width:22px; height:30px; opacity:.6; color:var(--blue); }
+.cover-down svg{ animation:bob 2.2s ease-in-out infinite; }
+@keyframes bob{ 50%{ transform:translateY(5px); } }
+
+/* the Mosaic Man: one illustration, cut into parts so he can walk */
+.man{ --h:min(52vh,470px); position:absolute; left:50%; top:50%; height:var(--h); aspect-ratio:321/488; margin:0; padding:0; border:0; background:none; cursor:pointer;
+  translate:calc(-50% + var(--x,0px)) -46%; -webkit-tap-highlight-color:transparent; }
+.man:focus-visible{ outline:2px dashed var(--blue); outline-offset:10px; }
+.man .flip{ position:absolute; inset:0; transition:transform .5s cubic-bezier(.45,0,.2,1); }
+.man.right .flip{ transform:scaleX(-1); }
+.man .bob{ position:absolute; inset:0; }
+.man .part{ position:absolute; inset:0; background:url(img/sg/mosaic-man.webp) 0 0/100% 100% no-repeat; will-change:transform; }
+.man .part.legL{ clip-path:polygon(35% 45.5%, 53.6% 45.5%, 53.6% 100%, 0% 100%, 0% 61%, 33% 58%); transform-origin:46% 48%; }
+.man .part.legR{ clip-path:polygon(53.6% 45.5%, 76% 45.5%, 78% 58%, 100% 60%, 100% 100%, 53.6% 100%); transform-origin:61% 48%; }
+.man .part.armL{ clip-path:polygon(0% 18%, 40% 18%, 36.2% 30.5%, 36.2% 50%, 32% 55%, 30% 61%, 0% 61%); transform-origin:37% 22%; }
+.man .part.armR{ clip-path:polygon(63% 18%, 100% 18%, 100% 60%, 78% 58%, 76% 45.5%, 69.2% 45%, 69.2% 30.5%); transform-origin:68% 22%; }
+.man .part.body{ clip-path:polygon(0% 0%, 100% 0%, 100% 18%, 66% 18%, 70.6% 29%, 69.2% 30.8%, 69.2% 50.2%, 36.2% 50.2%, 36.2% 30.8%, 35% 29%, 37% 18%, 0% 18%); }
+.man .shadow{ position:absolute; left:8%; right:8%; bottom:-2.5%; height:5%; border-radius:50%; background:radial-gradient(ellipse at center, rgba(60,60,20,.22), rgba(60,60,20,0) 70%); }
+
+/* ================= 1 · theme ================= */
+.theme{ display:grid; grid-template-columns:1fr 1.05fr; gap:clamp(30px,5vw,80px); align-items:center; margin-top:clamp(40px,5vw,64px); }
+.theme .t-label{ font:500 12px var(--font); letter-spacing:.2em; text-transform:uppercase; color:var(--ink2); margin:0; }
+.theme h3{ font:500 clamp(22px,2.4vw,30px)/1.2 var(--font); margin:8px 0 18px; color:var(--ink); }
+.theme p{ font:300 clamp(14.5px,1.15vw,16px)/1.75 var(--font); margin:0 0 1em; max-width:34em; }
+.theme figure{ margin:0; }
+.theme figure img{ width:100%; aspect-ratio:939/664; object-fit:cover; box-shadow:0 18px 34px -22px rgba(0,0,0,.55); }
+.kw{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px 14px; margin-top:12px; font:400 11.5px var(--font); letter-spacing:.08em; color:var(--ink2); }
+.palette{ margin-top:clamp(40px,5vw,64px); }
+.palette h4{ font:500 13px var(--font); letter-spacing:.18em; text-transform:uppercase; text-align:center; margin:0 0 18px; }
+.chips{ display:grid; grid-template-columns:repeat(6,1fr); gap:clamp(10px,2vw,26px); }
+.chips div{ text-align:center; font:400 11px var(--font); letter-spacing:.06em; color:var(--ink2); }
+.chips span{ display:block; aspect-ratio:1.55; margin-bottom:8px; box-shadow:0 1px 0 rgba(0,0,0,.05);
+  clip-path:polygon(0 3%, 9% 0, 46% 2%, 100% 0, 99% 38%, 100% 97%, 62% 100%, 18% 98%, 0 100%, 1% 52%); }
+
+/* ================= coverflow carousel (ikat, compositions) ================= */
+.flow{ position:relative; margin-top:clamp(30px,4vw,48px); }
+.flow .stage{ position:relative; height:var(--fh,480px); overflow:hidden; touch-action:pan-y; }
+.flow .slide{ position:absolute; left:50%; top:0; height:100%; margin:0; transition:transform .8s cubic-bezier(.3,.7,.2,1), opacity .8s ease, filter .8s; cursor:pointer; }
+.flow .slide img{ height:100%; width:auto; max-width:none; box-shadow:0 16px 30px -20px rgba(0,0,0,.55); background:#fff; user-select:none; -webkit-user-drag:none; }
+.flow .slide.cur{ cursor:default; }
+.flow .slide.cur.info{ cursor:pointer; }
+.flow[data-zoom] .slide.cur{ cursor:zoom-in; }
+.flow .ctrl{ position:absolute; inset:0; z-index:20; display:flex; justify-content:space-between; align-items:center; padding:0 clamp(0px,3vw,40px); pointer-events:none; }
+.flow .ctrl .arr{ pointer-events:auto; }
+.flow .cap{ min-height:1.4em; }
+.ov{ position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; text-align:left; padding:8% 9%;
+  background:rgba(0,0,0,.5); color:#fff; opacity:0; transition:opacity .45s ease; pointer-events:none; }
+.slide.open .ov{ opacity:1; pointer-events:auto; }
+.ov b{ font:600 clamp(13px,1.1vw,15px) var(--font); letter-spacing:.2em; text-transform:uppercase; }
+.ov i{ font:normal 400 clamp(12px,.95vw,13.5px) var(--font); letter-spacing:.08em; opacity:.9; }
+.ov ul{ list-style:none; margin:18px 0 0; padding:0; font:400 clamp(13px,1.15vw,16px)/1.6 var(--font); }
+.ov ul li + li{ margin-top:3px; }
+.ov .x{ position:absolute; top:10px; right:12px; width:30px; height:30px; border:0; background:none; color:#fff; font:300 22px/1 var(--font); cursor:pointer; opacity:.85; }
+
+/* ================= post-impressionism ================= */
+.pi{ display:grid; grid-template-columns:1fr 1.1fr; gap:clamp(30px,5vw,80px); align-items:center; margin-top:clamp(70px,8vw,110px); }
+.pi h3{ font:600 clamp(22px,2.4vw,30px)/1.15 var(--font); color:var(--blue); margin:0 0 6px; letter-spacing:.02em; }
+.pi .lbl{ font:500 11.5px var(--font); letter-spacing:.2em; text-transform:uppercase; color:var(--ink2); margin:0 0 4px; }
+.pi p{ font:300 clamp(14.5px,1.15vw,16px)/1.75 var(--font); margin:14px 0 0; max-width:33em; }
+.frame{ position:relative; aspect-ratio:1.28; background:#d9d3c8; box-shadow:0 0 0 10px #fff, 0 22px 40px -22px rgba(0,0,0,.55); margin:10px; overflow:hidden; }
+.frame img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transform:scale(1.04); transition:opacity 1.2s ease, transform 5s ease; }
+.frame img.on{ opacity:1; transform:scale(1); }
+
+/* ================= marquee rows (P-I sketches, surfaces) ================= */
+.marq{ position:relative; margin-top:clamp(30px,4vw,48px); }
+.marq .view{ overflow:hidden; margin:0 calc(-1 * var(--gutter)); touch-action:pan-y; }
+.marq .track{ display:flex; gap:var(--mg,22px); width:max-content; will-change:transform; padding:6px 0 4px; }
+.marq figure{ margin:0; flex:none; }
+.marq[data-zoom] figure img{ cursor:zoom-in; }
+.marq figure img{ height:var(--mh,330px); width:auto; max-width:none; box-shadow:0 14px 26px -18px rgba(0,0,0,.5); background:#fff; user-select:none; -webkit-user-drag:none; }
+.marq.cut figure img{ background:none; box-shadow:none; filter:drop-shadow(0 16px 18px rgba(0,0,0,.22)); }
+.marq .ctrl{ display:flex; justify-content:center; gap:26px; margin-top:22px; }
+.marq figcaption{ margin-top:10px; }
+.marq.cut figcaption{ text-align:center; font:300 12px/1.45 var(--font); color:var(--ink2); }
+.marq.cut figcaption b{ display:block; font-weight:500; color:var(--ink); letter-spacing:.04em; }
+
+/* ================= textures: flip cards ================= */
+.tex{ display:grid; grid-template-columns:repeat(6,1fr); gap:clamp(10px,1.6vw,22px); margin-top:clamp(30px,4vw,48px); }
+.card{ position:relative; aspect-ratio:1/1.4142; perspective:1100px; border:0; padding:0; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.card .in{ position:absolute; inset:0; transform-style:preserve-3d; transition:transform .8s cubic-bezier(.3,.7,.2,1); }
+.card.flipped .in{ transform:rotateY(180deg); }
+.card .f, .card .b{ position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; border-radius:10px; overflow:hidden; }
+.card .f{ box-shadow:0 10px 20px -14px rgba(0,0,0,.55); }
+.card .f img{ width:100%; height:100%; object-fit:cover; }
+.card .b{ transform:rotateY(180deg); background:var(--blue); color:#fff; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:12%; }
+.card .b b{ font:600 clamp(10px,.85vw,12px)/1.3 var(--font); letter-spacing:.18em; text-transform:uppercase; }
+.card .b span{ font:300 clamp(10.5px,.88vw,12.5px)/1.55 var(--font); margin-top:10px; }
+.card:hover .f{ box-shadow:0 16px 26px -14px rgba(0,0,0,.6); }
+.card:focus-visible{ outline:2px solid var(--blue); outline-offset:4px; border-radius:12px; }
+
+/* ================= final print & repeat ================= */
+.final{ max-width:min(780px,88vw,82vh); margin:clamp(30px,4vw,48px) auto 0; }
+.final img{ width:100%; aspect-ratio:1; box-shadow:0 26px 44px -26px rgba(0,0,0,.6); }
+.final .dim{ margin-top:18px; font-weight:500; letter-spacing:.2em; text-transform:uppercase; color:var(--ink); font-size:12.5px; }
+.repeat{ margin:clamp(30px,4vw,48px) calc(-1 * var(--gutter)) 0; height:clamp(360px,72vh,760px); background:url(img/sg/repeat-unit.webp) 0 0 / var(--tile,560px) auto repeat; }
+.repeat-cap{ margin-top:16px; }
+
+/* ================= colourways ================= */
+.cw{ max-width:1100px; margin:clamp(30px,4vw,48px) auto 0; border:1px solid var(--line); padding:clamp(14px,2.4vw,30px); }
+.cw .big{ position:relative; aspect-ratio:16/8.4; overflow:hidden; }
+.cw .big div{ position:absolute; inset:0; background-repeat:repeat; background-size:var(--ctile,46%) auto; opacity:0; transition:opacity .7s ease; }
+.cw .big div.on{ opacity:1; }
+.sq{ display:flex; justify-content:center; gap:clamp(12px,2vw,22px); margin-top:clamp(20px,2.8vw,32px); }
+.sq button{ width:clamp(34px,3.4vw,44px); aspect-ratio:1; border:0; padding:0; cursor:pointer; background:var(--c); position:relative; transition:transform .25s; }
+.sq button::after{ content:""; position:absolute; inset:-6px; border:1.5px solid var(--ink); opacity:0; transition:opacity .25s; }
+.sq button[aria-pressed="true"]::after{ opacity:.75; }
+.sq button:hover{ transform:translateY(-2px); }
+.sq button:focus-visible{ outline:2px solid var(--blue); outline-offset:8px; }
+.cw .name{ margin-top:12px; font:500 11.5px var(--font); letter-spacing:.2em; text-transform:uppercase; text-align:center; }
+
+/* ================= coordinates & apparel ================= */
+.cstage{ --fw:calc(100vw / 8 / .31 * 550 / 767);   /* band = 31% of her height = one eighth of the screen, so exactly 8 squares show */ position:relative; margin-top:clamp(30px,4vw,48px); }
+.coord{ position:relative; width:var(--fw); aspect-ratio:550/767; margin:0; }
+.coord > img{ position:absolute; inset:0; width:100%; height:100%; }
+/* the band: all eight coordinates edge to edge, running across her chest and across the whole screen */
+.coord .band{ position:absolute; top:66%; height:31%; left:calc(-1 * var(--gutter)); width:100vw; overflow:hidden; }
+.coord .belt{ display:flex; height:100%; width:max-content; animation:belt var(--dur,60s) linear infinite; }
+.coord .band:hover .belt, .coord .band:focus-within .belt{ animation-play-state:paused; }
+.coord .set{ display:flex; height:100%; }
+.coord .tile{ flex:none; height:100%; aspect-ratio:1; padding:0; border:0; background:none; cursor:pointer; position:relative; -webkit-tap-highlight-color:transparent; }
+.coord .tile img{ display:block; width:100%; height:100%; object-fit:cover; }
+.coord .tile::after{ content:""; position:absolute; inset:0; box-shadow:inset 0 0 0 0 rgba(255,255,255,0); transition:box-shadow .25s; pointer-events:none; }
+.coord .tile:hover::after{ box-shadow:inset 0 0 0 3px rgba(255,255,255,.85); }
+.coord .tile.on::after{ box-shadow:inset 0 0 0 4px #fff; }
+.coord .tile:focus-visible{ outline:none; }
+.coord .tile:focus-visible::after{ box-shadow:inset 0 0 0 4px var(--blue); }
+@keyframes belt{ to{ transform:translateX(-50%); } }
+@media (prefers-reduced-motion: reduce){ .coord .belt{ animation:none; } .coord .band{ overflow-x:auto; } }
+/* the info for the clicked coordinate: the empty space top right, above the band */
+.cinfo{ position:absolute; top:2%; left:calc(var(--fw) + clamp(24px,5vw,90px)); right:0; height:calc(var(--fw) * 767 / 550 * .6); display:flex; align-items:flex-start; }
+.ci-k{ margin:0 0 10px; font:500 11px var(--font); letter-spacing:.24em; text-transform:uppercase; color:var(--ink2); }
+.ci-intro{ max-width:30em; }
+.ci-lead{ margin:0; font:300 clamp(16px,1.35vw,20px)/1.55 var(--font); color:var(--ink); text-wrap:pretty; }
+.ci-hint{ margin:16px 0 0; font:400 13px var(--font); color:var(--blue); }
+.ci-card{ display:flex; gap:clamp(18px,2.6vw,40px); height:100%; width:100%; align-items:flex-start; animation:ciin .45s ease; }
+.ci-card[hidden], .ci-intro[hidden]{ display:none; }
+@keyframes ciin{ from{ opacity:0; transform:translateY(8px); } }
+.ci-unit{ flex:0 1 auto; height:100%; max-width:52%; display:flex; align-items:flex-start; }
+.ci-unit img{ display:block; max-height:100%; max-width:100%; width:auto; height:auto; box-shadow:0 12px 26px -14px rgba(0,0,0,.45); }
+.ci-txt{ flex:1 1 0; min-width:12em; padding-top:4px; }
+.ci-n{ margin:0; font:500 clamp(20px,1.9vw,28px)/1.2 var(--font); color:var(--ink); }
+.ci-d{ margin:10px 0 0; font:300 14.5px/1.6 var(--font); color:var(--ink2); }
+.ci-s{ margin:16px 0 0; font:500 12.5px var(--font); letter-spacing:.14em; text-transform:uppercase; color:var(--ink); }
+.ci-g{ margin:18px 0 0; font:300 13px/1.6 var(--font); color:var(--ink2); max-width:26em; }
+@media (max-width:760px){
+  .cstage{ --fw:min(420px, 82vw); }
+  .cinfo{ position:static; height:auto; margin-top:28px; }
+  .ci-card{ height:auto; gap:18px; }
+  .ci-unit{ height:auto; max-width:40%; }
+  .ci-unit img{ max-height:40vh; }
+  .ci-txt{ min-width:0; }
+}
+.apparel{ max-width:1180px; margin:clamp(30px,4vw,48px) auto 0; display:flex; align-items:flex-end; }
+.model{ flex:0 0 var(--w); position:relative; border:0; padding:0; background:none; cursor:pointer; aspect-ratio:var(--ar); -webkit-tap-highlight-color:transparent; }
+.model[aria-pressed="true"]{ z-index:2; }
+.model .fig{ position:absolute; inset:0; }
+.model .fig img{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+.model.rigged .fig img{ visibility:hidden; }      /* the posable mesh draws the same artwork */
+.model .flr{ position:absolute; left:20%; right:20%; bottom:.5%; height:2.2%; border-radius:50%; background:radial-gradient(ellipse at center, rgba(0,0,0,.2), rgba(0,0,0,0) 70%); }
+.model:focus-visible{ outline:2px dashed var(--blue); outline-offset:6px; }
+
+/* ================= book preview ================= */
+.book{ max-width:1200px; margin:clamp(30px,4vw,48px) auto 0; }
+.book .desk{ position:relative; margin:0 auto; perspective:2600px; }
+.book .spread{ position:relative; width:100%; aspect-ratio:2808/993; transition:transform .9s cubic-bezier(.45,.05,.25,1); }
+.book .spread.closed-front{ transform:translateX(-25%); }
+.book .spread.closed-back{ transform:translateX(25%); }
+.book .leaf{ position:absolute; top:0; left:50%; width:50%; height:100%; transform-origin:0 50%; transform-style:preserve-3d; transition:transform 1s cubic-bezier(.45,.05,.25,1); cursor:pointer; }
+.book .leaf.turned{ transform:rotateY(-180deg); }
+.book .leaf .pg{ position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; background:#fff; overflow:hidden; }
+.book .leaf .pg img{ width:100%; height:100%; object-fit:cover; }
+.book .leaf .pg.back{ transform:rotateY(180deg); }
+.book .leaf .pg::after{ content:""; position:absolute; inset:0; pointer-events:none; }
+.book .leaf .pg.front::after{ background:linear-gradient(90deg, rgba(0,0,0,.14), rgba(0,0,0,0) 6%); }
+.book .leaf .pg.back::after{ background:linear-gradient(270deg, rgba(0,0,0,.14), rgba(0,0,0,0) 6%); }
+.book .spread::before{ content:""; position:absolute; inset:0; box-shadow:0 30px 50px -30px rgba(0,0,0,.55); pointer-events:none; transition:left .9s, right .9s; }
+.book .spread.closed-front::before{ left:50%; }
+.book .spread.closed-back::before{ right:50%; }
+.book .single{ display:none; position:relative; aspect-ratio:1404/993; perspective:1800px; }
+.book .single .sp{ position:absolute; inset:0; background:#fff; box-shadow:0 20px 40px -26px rgba(0,0,0,.55); transform-origin:0 50%; transition:transform .7s cubic-bezier(.45,.05,.25,1), opacity .7s; backface-visibility:hidden; }
+.book .single .sp img{ width:100%; height:100%; object-fit:cover; }
+.book .single .sp.gone{ transform:rotateY(-100deg); opacity:0; }
+.book .single .sp.wait{ transform:none; opacity:1; }
+.book .bar{ display:flex; justify-content:center; align-items:center; gap:24px; margin-top:24px; }
+.book .zoom{ border:1px solid var(--line); background:none; border-radius:30px; padding:8px 16px; font:400 12px var(--font); letter-spacing:.1em; color:var(--ink); cursor:pointer; }
+.book .zoom:hover{ border-color:var(--ink2); }
+.lb{ position:fixed; inset:0; z-index:100; background:rgba(20,19,17,.92); display:none; flex-direction:column; align-items:center; justify-content:center; gap:16px; padding:24px; }
+.lb.on{ display:flex; }
+.lb .pages{ display:flex; gap:4px; max-width:100%; max-height:calc(100vh - 110px); overflow:auto; }
+.lb .pages img{ max-height:calc(100vh - 110px); width:auto; max-width:min(96vw, 1404px); background:#fff; }
+.lb.two .pages img{ max-width:48vw; }
+.lb.art .pages{ max-width:96vw; }
+.lb.art .pages img{ max-width:96vw; max-height:calc(100vh - 110px); cursor:zoom-in; }
+.lb.art.actual .pages{ max-height:calc(100vh - 110px); }
+.lb.art.actual .pages{ display:block; overflow:auto; }
+.lb.art.actual .pages img{ max-width:none; max-height:none; width:auto; height:auto; flex:none; cursor:zoom-out; }
+.lb .hint{ color:rgba(255,255,255,.6); font:300 12px var(--font); letter-spacing:.06em; margin:0; }
+.lb .close{ color:#fff; background:none; border:1px solid rgba(255,255,255,.4); border-radius:30px; padding:8px 18px; font:400 12px var(--font); letter-spacing:.12em; cursor:pointer; }
+.book .count{ font:400 13px var(--font); letter-spacing:.12em; min-width:9em; text-align:center; color:var(--ink2); }
+
+footer{ border-top:1px solid var(--line); color:var(--ink2); padding:20px var(--gutter); font:300 13px/1.5 var(--font); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:clamp(80px,9vw,120px); }
+footer a{ text-decoration:none; }
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .tex{ grid-template-columns:repeat(4,1fr); }
+}
+@media (max-width:900px){
+  .theme, .pi{ grid-template-columns:1fr; }
+  .chips{ grid-template-columns:repeat(3,1fr); }
+  .book .desk{ display:none; }
+  .book .single{ display:block; }
+  .tex{ grid-template-columns:repeat(3,1fr); }
+}
+@media (max-width:560px){
+  .tex{ grid-template-columns:repeat(2,1fr); }
+  .arr{ width:40px; height:40px; }
+  .ct{ letter-spacing:.14em; }
+  .cover-q{ max-width:min(15em,80vw); bottom:64px; }
+  .man{ --h:min(44vh,380px); }
+  #nav .me span{ display:none; }
+}
+@media (max-height:640px){ .man{ --h:min(40vh,470px); } }
+@media (max-aspect-ratio: 3/4){
+  .ct.tl, .ct.tr{ top:5%; }
+}
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  .rv{ opacity:1; transform:none; transition:none; }
+  .frame img{ transition:opacity .4s; transform:none !important; }
+}
+</style>
+<style>
+/* key learnings: what each project taught */
+.kl{ padding:clamp(70px,8vw,110px) var(--gutter,clamp(18px,4vw,60px)) 0; }
+.kl > div{ max-width:1240px; margin:0 auto; display:grid; grid-template-columns:auto minmax(0,1fr); gap:10px clamp(20px,3vw,48px); align-items:center; border-top:1px solid rgba(42,39,35,.16); border-bottom:1px solid rgba(42,39,35,.16); padding:clamp(18px,2.2vw,26px) 0; }
+.kl p{ margin:0; font:500 11.5px "Poppins", system-ui, sans-serif; letter-spacing:.28em; text-transform:uppercase; color:#6b665e; white-space:nowrap; }
+.kl ul{ list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px 10px; }
+.kl li{ font:400 clamp(13px,1vw,14.5px)/1 "Poppins", system-ui, sans-serif; color:var(--kl,#2a2723); border:1px solid color-mix(in srgb, var(--kl,#2a2723) 45%, transparent); border-radius:30px; padding:9px 15px; }
+@media (max-width:700px){ .kl > div{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="ring" viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M10 24 C 4 10, 55 1, 88 9 C 104 15, 94 37, 50 36 C 16 36, 1 27, 16 13"/></symbol>
+    <!-- painted triangle arrow, pointing left; mirrored for "next" -->
+    <symbol id="tri" viewBox="0 0 100 100">
+      <path fill="currentColor" d="M10.5 50.8 C 9 48.6 9.8 46.4 12.6 44.9 L 78.6 11.6 C 85.9 8 91.6 10.4 92.1 18.1 C 93.2 39.4 93.3 61.2 92.4 82.6 C 92 90.2 86.5 92.9 79.3 89.4 L 13.1 56.6 C 11.6 55.5 10.9 53.1 10.5 50.8 Z"/>
+      <path fill="#fff" opacity=".13" d="M24 47.5 C 40 39 61 28 79 20.5 C 81 20 82 21.6 80.2 22.8 C 63 31.5 43 41.5 25.5 49.6 C 23.4 50.5 22.3 48.6 24 47.5 Z"/>
+      <path fill="#fff" opacity=".09" d="M36 55.5 C 50 61.5 66 69.6 80.6 77 C 82.3 78 81.4 79.8 79.4 79 C 64 72.6 49 65.6 35.2 57.6 C 33.6 56.6 34.4 54.8 36 55.5 Z"/>
+      <path fill="#000" opacity=".07" d="M86 20 C 88 40 88.3 62 87 84 C 86.8 86.5 89 86 89.3 83.6 C 90.4 61.6 90.2 39.7 88.6 19.6 C 88.4 17.3 85.8 17.6 86 20 Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<nav id="nav" aria-label="Portfolio">
+  <a class="me" href="index.html#top"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 3 L23 8 L13 13 L3 8 Z M3 8 V18 L13 23 V13 M23 8 V18 L13 23" fill="none" stroke="#e5307a" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="3.5 2.8"/></svg><span>krishna</span></a>
+  <div class="links">
+    <div class="dd">
+      <button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-menu" style="--c:#1f84c6">projects<svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 L5 7 L8.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><svg class="r" aria-hidden="true"><use href="#ring"/></svg></button>
+      <div class="dd-menu" id="dd-menu">
+        <a href="sangath.html">print</a>
+        <a class="dd-sub" href="sangath.html">sangath</a>
+        <a class="dd-sub" href="sahyadri.html">textile sahyadri</a>
+        <a href="weave.html">weave</a>
+        <a class="dd-sub" href="weave.html">lilies</a>
+        <a href="embroidery.html">surface</a>
+        <a class="dd-sub" href="embroidery.html">parsi embroidery</a>
+        <a class="dd-sub" href="embellish.html">surface embellishment</a>
+        <a href="namda.html">visual</a>
+        <a class="dd-sub" href="namda.html">namda</a>
+      </div>
+    </div>
+    <a href="index.html#about" style="--c:#ef7a26">about<svg aria-hidden="true"><use href="#ring"/></svg></a>
+    <a href="index.html#contact" style="--c:#e5307a">contact<svg aria-hidden="true"><use href="#ring"/></svg></a>
+  </div>
+</nav>
+
+<main>
+<!-- ======================= LANDING · BOOK COVER ======================= -->
+<header id="cover">
+  <h1 class="ct tl">Print Design</h1>
+  <p class="ct tr" aria-hidden="true">Sangath</p>
+  <span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Sangath</span>
+
+  <button class="man" type="button" aria-label="The Mosaic Man. Click to make him walk; click again to stop." aria-pressed="false">
+    <span class="flip"><span class="bob">
+      <span class="shadow"></span>
+      <span class="part armL"></span><span class="part armR"></span>
+      <span class="part legL"></span><span class="part legR"></span>
+      <span class="part body"></span>
+    </span></span>
+  </button>
+
+  <p class="cover-hint">click the mosaic man</p>
+  <blockquote class="cover-q">“Great things are done by a series of small things brought together.”<cite>— Vincent van Gogh</cite></blockquote>
+  <a class="cover-down" href="#theme" aria-label="Scroll to the project"><svg viewBox="0 0 22 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 3v22M4 18l7 8 7-8"/></svg></a>
+</header>
+
+
+<section class="kl" aria-label="Key learnings" style="--kl:#4C6898"><div><p>key learnings</p><ul><li>Composition vs. repeat</li><li>Texture exploration</li><li>Spontaneous experimentation</li><li>Detaching from outcomes</li><li>Photoshop</li><li>InDesign</li></ul></div></section>
+<!-- ======================= 1 · THEME ======================= -->
+<section class="sec" id="theme">
+  <div class="wrap">
+    <h2 class="h rv">Theme</h2>
+    <div class="theme">
+      <div class="rv">
+        <p class="t-label">Sangath</p>
+        <h3>I Followed a Mosaic Man</h3>
+        <p>Sometimes inspiration comes from the most unexpected places. For me, it was a floor.</p>
+        <p>During my visit to Sangath, B.V. Doshi’s studio in Ahmedabad, I found myself fascinated by its mosaic flooring from the arches at the entrance to a mosaic figure pointing towards a path, and the playful arrangement of leftover tiles. The tiles, sourced from Doshi’s earlier projects, were brought together through the artisans’ freedom to experiment, creating compositions that felt spontaneous yet harmonious.</p>
+        <p>This became the starting point for Sangath, an exploration of how individual elements overlap, shift and flow while retaining their own identity. Through colour, form, texture and movement, the print celebrates the unexpected relationships between fragments and the quiet harmony that emerges when seemingly unrelated elements come together.</p>
+      </div>
+      <figure class="rv">
+        <img loading="lazy" src="img/sg/theme-floor.webp" width="939" height="664" alt="The mosaic floor at Sangath: stone, blue tiles and the mosaic figure">
+        <figcaption class="kw"><span>Geometric</span><span>Chaotic</span><span>Nature</span><span>Movement</span><span>Unity</span><span>Shapes</span></figcaption>
+      </figure>
+    </div>
+    <div class="palette rv">
+      <h4>Colour Palette</h4>
+      <div class="chips">
+        <div><span style="background:#EAF0F2"></span>#EAF0F2</div>
+        <div><span style="background:#EAD8AF"></span>#EAD8AF</div>
+        <div><span style="background:#D4B2B8"></span>#D4B2B8</div>
+        <div><span style="background:#9AA28E"></span>#9AA28E</div>
+        <div><span style="background:#4D6898"></span>#4D6898</div>
+        <div><span style="background:#6C7076"></span>#6C7076</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 2 · IDEATION SKETCHES ======================= -->
+<section class="sec" id="ideation">
+  <h2 class="h rv">Ideation Sketches</h2>
+
+  <!-- A · Ikat -->
+  <p class="sub rv" style="margin-top:28px">Style : Ikat</p>
+  <p class="note rv" style="max-width:44em;margin:14px auto 0;font-size:clamp(14px,1.1vw,15.5px);line-height:1.75;color:var(--ink)">Patola Ikat was explored for its geometric patterns and stylised nature-inspired motifs, which shared a visual connection with the forms identified in the form study. However, the translation felt visually limiting and lacked the desired impact, creating a disconnect between the concept and its execution.</p>
+  <div class="flow rv" data-flow data-auto="3200" data-zoom style="--fh:clamp(200px,32.5vh,325px)">
+    <div class="stage">
+      <figure class="slide" data-dim="20 cm × 29.4 cm"><img loading="lazy" src="img/sg/ikat-1.webp" data-full="img/sg/ikat-1-full.webp" width="667" height="1000" alt="Ikat sketch: proportion play with human and tree forms"></figure>
+      <figure class="slide" data-dim="20 cm × 29.4 cm"><img loading="lazy" src="img/sg/ikat-2.webp" data-full="img/sg/ikat-2-full.webp" width="682" height="1000" alt="Ikat sketch: floral motifs"></figure>
+      <figure class="slide" data-dim="20 cm × 29.4 cm"><img loading="lazy" src="img/sg/ikat-3.webp" data-full="img/sg/ikat-3-full.webp" width="644" height="1000" alt="Ikat sketch: floral composition with varied proportions"></figure>
+      <figure class="slide" data-dim="29.4 cm × 20 cm"><img loading="lazy" src="img/sg/ikat-4.webp" data-full="img/sg/ikat-4-full.webp" width="1104" height="792" alt="Ikat sketch: partial symmetry with bird forms"></figure>
+      <figure class="slide" data-dim="29.4 cm × 20 cm"><img loading="lazy" src="img/sg/ikat-5.webp" data-full="img/sg/ikat-5-full.webp" width="1120" height="800" alt="Ikat sketch: tree form as a habitat for birds"></figure>
+    </div>
+    <p class="dim cap" aria-live="polite"></p>
+  </div>
+
+  <!-- B · Post-Impressionism -->
+  <div class="wrap pi">
+    <div class="rv">
+      <p class="lbl">Style</p>
+      <h3>Post-Impressionism</h3>
+      <p>Post-Impressionism is an art movement that focused on emotion, expression, and individual artistic style beyond realistic representation. Van Gogh, known for his expressive landscapes and visible brushstrokes, was explored as a stylistic direction due to the nature-based theme present within the moodboard. A similarity was observed in the flooring patterns, where smaller tile-like units came together to create a larger image, much like Van Gogh’s paintings where individual brushstrokes remain visible yet collectively form a unified composition.</p>
+    </div>
+    <div class="rv">
+      <div class="frame" data-frame aria-label="Six paintings by Vincent van Gogh, changing one after another" role="img">
+        <img class="on" src="img/sg/painting-1.webp" alt="">
+        <img loading="lazy" src="img/sg/painting-2.webp" alt="">
+        <img loading="lazy" src="img/sg/painting-3.webp" alt="">
+        <img loading="lazy" src="img/sg/painting-4.webp" alt="">
+        <img loading="lazy" src="img/sg/painting-5.webp" alt="">
+        <img loading="lazy" src="img/sg/painting-6.webp" alt="">
+      </div>
+    </div>
+  </div>
+
+  <!-- C · Post-Impressionism sketches -->
+  <p class="sub rv" style="margin-top:clamp(70px,8vw,110px)">Post-Impressionism · Sketches</p>
+  <div class="marq rv" data-marq data-zoom data-speed="38" style="--mh:clamp(230px,34vh,340px)">
+    <div class="view"><div class="track">
+      <figure><img loading="lazy" src="img/sg/pi-sketch-1.webp" data-full="img/sg/pi-sketch-1-full.webp" width="900" height="932" alt="Post-Impressionism sketch 1"><figcaption class="dim">15 cm × 15.2 cm</figcaption></figure>
+      <figure><img loading="lazy" src="img/sg/pi-sketch-2.webp" data-full="img/sg/pi-sketch-2-full.webp" width="900" height="886" alt="Post-Impressionism sketch 2"><figcaption class="dim">15 cm × 15.2 cm</figcaption></figure>
+      <figure><img loading="lazy" src="img/sg/pi-sketch-3.webp" data-full="img/sg/pi-sketch-3-full.webp" width="900" height="923" alt="Post-Impressionism sketch 3"><figcaption class="dim">15 cm × 15.2 cm</figcaption></figure>
+      <figure><img loading="lazy" src="img/sg/pi-sketch-4.webp" data-full="img/sg/pi-sketch-4-full.webp" width="900" height="918" alt="Post-Impressionism sketch 4"><figcaption class="dim">15 cm × 15.2 cm</figcaption></figure>
+      <figure><img loading="lazy" src="img/sg/pi-sketch-5.webp" data-full="img/sg/pi-sketch-5-full.webp" width="900" height="933" alt="Post-Impressionism sketch 5"><figcaption class="dim">15 cm × 15.2 cm</figcaption></figure>
+      <figure><img loading="lazy" src="img/sg/pi-sketch-6.webp" data-full="img/sg/pi-sketch-6-full.webp" width="900" height="896" alt="Post-Impressionism sketch 6"><figcaption class="dim">21.5 cm × 22 cm</figcaption></figure>
+      <figure><img loading="lazy" src="img/sg/pi-sketch-7.webp" data-full="img/sg/pi-sketch-7-full.webp" width="900" height="900" alt="Post-Impressionism sketch 7"><figcaption class="dim">21.5 cm × 22 cm</figcaption></figure>
+      <figure><img loading="lazy" src="img/sg/pi-sketch-8.webp" data-full="img/sg/pi-sketch-8-full.webp" width="900" height="921" alt="Post-Impressionism sketch 8"><figcaption class="dim">15 cm × 15.2 cm</figcaption></figure>
+      <figure><img loading="lazy" src="img/sg/pi-sketch-9.webp" data-full="img/sg/pi-sketch-9-full.webp" width="900" height="902" alt="Post-Impressionism sketch 9"><figcaption class="dim">21.5 cm × 22 cm</figcaption></figure>
+    </div></div>
+  </div>
+</section>
+
+<!-- ======================= 3 · TEXTURES ======================= -->
+<section class="sec" id="textures">
+  <div class="wrap">
+    <h2 class="h rv">Textures</h2>
+    <p class="sub rv">Texture on Paper – A5</p>
+    <p class="note rv">click a card to flip it</p>
+    <div class="tex" data-tex></div>
+  </div>
+</section>
+
+<!-- ======================= 4 · COLOURED COMPOSITIONS ======================= -->
+<section class="sec" id="compositions">
+  <h2 class="h rv">Coloured Compositions</h2>
+  <p class="note rv">click a composition to see its materials</p>
+  <div class="flow rv" data-flow data-auto="3600" data-info style="--fh:clamp(320px,62vh,600px)">
+    <div class="stage" data-comps></div>
+    <p class="dim cap" aria-live="polite"></p>
+  </div>
+</section>
+
+<!-- ======================= 6 · FINAL PRINT ON REPEAT ======================= -->
+<section class="sec" id="repeat">
+  <h2 class="h rv">Final Print on Repeat</h2>
+  <div class="repeat rv" role="img" aria-label="The final repeating unit tiled continuously"></div>
+  <p class="dim repeat-cap">Final repeating unit · 71.63 cm × 36.8 cm · drop repeat</p>
+</section>
+
+<!-- ======================= 7 · COLOURWAYS ======================= -->
+<section class="sec" id="colourways">
+  <h2 class="h rv">Colourways</h2>
+  <div class="cw rv">
+    <div class="big" role="img" aria-label="Selected colourway in repeat">
+      <div class="on" style="background-image:url(img/sg/colourway-1.webp)"></div>
+      <div style="background-image:url(img/sg/colourway-2.webp)"></div>
+      <div style="background-image:url(img/sg/colourway-3.webp)"></div>
+      <div style="background-image:url(img/sg/colourway-4.webp)"></div>
+    </div>
+    <div class="sq" role="group" aria-label="Choose a colourway">
+      <button style="--c:#4B7A97" aria-pressed="true" data-c="0" aria-label="Blue"></button>
+      <button style="--c:#8B6498" aria-pressed="false" data-c="1" aria-label="Purple"></button>
+      <button style="--c:#D38D6B" aria-pressed="false" data-c="2" aria-label="Orange"></button>
+      <button style="--c:#2E3131" aria-pressed="false" data-c="3" aria-label="Black"></button>
+    </div>
+    <p class="name" aria-live="polite">Blue</p>
+  </div>
+</section>
+
+<!-- ======================= 8 · COORDINATES ======================= -->
+<section class="sec" id="coordinates">
+  <h2 class="h rv">Coordinates</h2>
+  <div class="cstage rv">
+    <figure class="coord" role="group" aria-label="Illustration of a woman with the eight coordinate prints moving across her chest. Click a print to see its repeat unit.">
+      <img loading="lazy" src="img/sg/coord-woman.webp" width="550" height="767" alt="">
+      <div class="band"><div class="belt" data-belt></div></div>
+    </figure>
+    <div class="cinfo" aria-live="polite">
+      <div class="ci-intro">
+        <p class="ci-k">8 coordinates</p>
+        <p class="ci-lead">Through these explorations, an understanding was developed of how elements from the mother print can be adapted and transformed into coordinates that complement and support the primary print.</p>
+        <p class="ci-hint">Click a coordinate on the moving band to see its repeat unit.</p>
+      </div>
+      <div class="ci-card" hidden>
+        <div class="ci-unit"><img alt=""></div>
+        <div class="ci-txt">
+          <p class="ci-k"></p>
+          <h3 class="ci-n"></h3>
+          <p class="ci-d"></p>
+          <p class="ci-s"></p>
+          <p class="ci-g"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ======================= 9 · APPAREL MAPPING ======================= -->
+<section class="sec" id="apparel">
+  <h2 class="h rv">Apparel Mapping</h2>
+  <p class="note rv">click a look to make her strike a pose · click again to stand</p>
+  <div class="apparel rv" role="group" aria-label="Five fashion illustrations with the Sangath print and its coordinates"><button class="model" type="button" data-f="1" style="--w:16.17%;--ar:388/1228" aria-pressed="false" aria-label="Look 1. Click to make her strike a pose; click again to stand."><span class="flr"></span><span class="fig"><img loading="lazy" src="img/sg/croquis-1.webp" width="388" height="1228" alt=""></span></button><button class="model" type="button" data-f="2" style="--w:22.50%;--ar:540/1228" aria-pressed="false" aria-label="Look 2. Click to make her strike a pose; click again to stand."><span class="flr"></span><span class="fig"><img loading="lazy" src="img/sg/croquis-2.webp" width="540" height="1228" alt=""></span></button><button class="model" type="button" data-f="3" style="--w:21.58%;--ar:518/1228" aria-pressed="false" aria-label="Look 3. Click to make her strike a pose; click again to stand."><span class="flr"></span><span class="fig"><img loading="lazy" src="img/sg/croquis-3.webp" width="518" height="1228" alt=""></span></button><button class="model" type="button" data-f="4" style="--w:18.29%;--ar:439/1228" aria-pressed="false" aria-label="Look 4. Click to make her strike a pose; click again to stand."><span class="flr"></span><span class="fig"><img loading="lazy" src="img/sg/croquis-4.webp" width="439" height="1228" alt=""></span></button><button class="model" type="button" data-f="5" style="--w:21.46%;--ar:515/1228" aria-pressed="false" aria-label="Look 5. Click to make her strike a pose; click again to stand."><span class="flr"></span><span class="fig"><img loading="lazy" src="img/sg/croquis-5.webp" width="515" height="1228" alt=""></span></button></div>
+  <p class="dim rv">Fashion illustrations exploring varied styling expressions through print placement, silhouettes, and coordinate applications.</p>
+</section>
+
+<!-- ======================= 10 · PRINT ACROSS SURFACES ======================= -->
+<section class="sec" id="surfaces">
+  <h2 class="h rv">Print Across Surfaces</h2>
+  <div class="marq cut rv" data-marq data-speed="32" style="--mh:clamp(220px,40vh,400px);--mg:clamp(40px,5vw,80px)">
+    <div class="view"><div class="track">
+      <figure><img loading="lazy" src="img/sg/surface-coasters.webp" width="1200" height="865" alt="Interactive puzzle coaster set in printed copper"><figcaption><b>Interactive Puzzle Coaster Set</b>Printed copper – set of 9</figcaption></figure>
+      <figure><img loading="lazy" src="img/sg/surface-stool.webp" width="735" height="711" alt="Side stool with printed quartz top"><figcaption><b>Side Stool</b>White beech wood and printed quartz stone</figcaption></figure>
+      <figure><img loading="lazy" src="img/sg/surface-diary.webp" width="427" height="519" alt="Diary with printed paper cover"><figcaption><b>Diary Cover</b>Printed paper</figcaption></figure>
+      <figure><img loading="lazy" src="img/sg/surface-board.webp" width="1044" height="617" alt="Chopping board in printed rubber wood"><figcaption><b>Chopping Board</b>Printed rubber wood</figcaption></figure>
+      <figure><img loading="lazy" src="img/sg/surface-glass.webp" width="491" height="740" alt="Printed plain glass"><figcaption><b>Printed Glass</b>Printed plain glass</figcaption></figure>
+    </div></div>
+  </div>
+</section>
+
+<!-- ======================= 11 · BOOK PREVIEW ======================= -->
+<section class="sec" id="book">
+  <h2 class="h rv">Book Preview</h2>
+  <p class="note rv">the full book, cover to back cover · click a page or use the arrows to turn</p>
+  <div class="book rv" data-book>
+    <div class="desk"><div class="spread"></div></div>
+    <div class="single"></div>
+    <div class="bar">
+      <button class="arr prev" aria-label="Previous page"><svg><use href="#tri"/></svg></button>
+      <span class="count" aria-live="polite"></span>
+      <button class="arr next" aria-label="Next page"><svg><use href="#tri"/></svg></button>
+    </div>
+    <p style="text-align:center;margin:14px 0 0"><button class="zoom" type="button">view larger</button></p>
+  </div>
+</section>
+</main>
+
+<div class="lb" role="dialog" aria-modal="true" aria-label="Enlarged view"><div class="pages"></div><p class="hint"></p><button class="close" type="button">close</button></div>
+
+<footer>
+  <span>Sangath · Print Design · Krishna</span>
+  <a href="index.html#work">← back to projects</a>
+</footer>
+
+<script>
+(() => {
+'use strict';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const onScreen = new Map();   // element -> visible?
+const vis = new IntersectionObserver(es => es.forEach(e => onScreen.set(e.target, e.isIntersecting)), { rootMargin: '100px' });
+
+/* reveal */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' });
+$$('.rv').forEach(el => io.observe(el));
+let rt; addEventListener('scroll', () => { clearTimeout(rt); rt = setTimeout(() => $$('.rv:not(.in)').forEach(el => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('in'); }), 120); }, { passive: true });
+
+/* nav appears once the cover is passed */
+const nav = document.getElementById('nav'), cover = document.getElementById('cover');
+const navT = () => nav.classList.toggle('on', scrollY > cover.offsetHeight * .7);
+addEventListener('scroll', navT, { passive: true }); navT();
+
+  // projects dropdown
+  (() => {
+    const dd = document.querySelector('#nav .dd'), btn = dd.querySelector('.dd-btn');
+    const set = o => { dd.classList.toggle('open', o); btn.setAttribute('aria-expanded', o); };
+    btn.addEventListener('click', e => { e.stopPropagation(); set(!dd.classList.contains('open')); });
+    dd.querySelectorAll('.dd-menu a').forEach(a => a.addEventListener('click', () => set(false)));
+    document.addEventListener('click', e => { if (!dd.contains(e.target)) set(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { set(false); } });
+  })();
+
+
+/* ================= Mosaic Man ================= */
+(() => {
+  const man = document.querySelector('.man'), parts = {};
+  ['armL', 'armR', 'legL', 'legR'].forEach(k => parts[k] = man.querySelector('.' + k));
+  const bob = man.querySelector('.bob'), shadow = man.querySelector('.shadow');
+  let walking = false, dir = -1, x = 0, phase = 0, turning = 0, last = 0, raf = 0;
+  const SPEED = () => Math.max(60, innerWidth * .07);   // px per second
+  function limit() { return Math.max(0, cover.clientWidth / 2 - man.offsetWidth / 2 - cover.clientWidth * .06); }
+  function pose(p, amt) {
+    const s = Math.sin(p) * amt;
+    parts.legL.style.transform = `rotate(${ s * 14}deg)`;
+    parts.legR.style.transform = `rotate(${-s * 14}deg)`;
+    parts.armL.style.transform = `rotate(${-s * 9}deg)`;
+    parts.armR.style.transform = `rotate(${ s * 9}deg)`;
+    const lift = Math.abs(Math.cos(p)) * amt;
+    bob.style.transform = `translateY(${-lift * 1.4}%)`;
+    shadow.style.transform = `scaleX(${1 - lift * .08})`;
+  }
+  let amt = 0;
+  function tick(t) {
+    const dt = Math.min(.05, (t - (last || t)) / 1000); last = t;
+    const target = walking && !turning ? 1 : 0;
+    amt += (target - amt) * Math.min(1, dt * 6);
+    if (walking) {
+      if (turning) {
+        turning -= dt;
+        if (turning <= 0) turning = 0;
+      } else {
+        phase += dt * 7.2;
+        x += dir * SPEED() * dt;
+        const L = limit();
+        if (Math.abs(x) >= L) { x = Math.sign(x) * L; dir = -dir; turning = .55; man.classList.toggle('right', dir > 0); }
+      }
+    } else {
+      phase += dt * 7.2 * amt;   // let the step finish softly
+    }
+    man.style.setProperty('--x', x + 'px');
+    pose(phase, amt);
+    if (walking || amt > .01) raf = requestAnimationFrame(tick); else { raf = 0; last = 0; pose(0, 0); }
+  }
+  function setWalking(on) {
+    walking = on && !RM;
+    man.setAttribute('aria-pressed', walking);
+    cover.classList.add('walking');
+    if (walking && !raf) { last = 0; raf = requestAnimationFrame(tick); }
+  }
+  // he sets off by himself ~1 s after the page opens (not with reduced motion); a click before that cancels it
+  let autoT = RM ? 0 : setTimeout(function auto() {
+    if (document.hidden) { autoT = setTimeout(auto, 400); return; }
+    if (!walking) setWalking(true);
+  }, 1000);
+  man.addEventListener('click', () => { clearTimeout(autoT); setWalking(!walking); });
+  addEventListener('resize', () => { const L = limit(); if (Math.abs(x) > L) x = Math.sign(x) * L; man.style.setProperty('--x', x + 'px'); });
+})();
+
+/* ================= painted arrows helper ================= */
+const inView = el => onScreen.get(el) !== false;
+
+/* ================= coverflow carousel ================= */
+const COMPS = [
+  { k: 'a', dim: '34.7 cm × 35 cm', w: 868, h: 860, m: ['Poster colours', 'Solid black background', 'Muted tones in visible brushstrokes'] },
+  { k: 'b', dim: '18 cm × 35.6 cm', w: 436, h: 932, m: ['Watercolour with acrylic over oil pastels', 'Folded semi-cutwork with underlying texture layering', 'Colour pencil gradation', 'Glue lines on poster colour', 'Paper quilling on paint', 'Beads painted over with acrylics', 'Scratched acrylic on oil pastels'] },
+  { k: 'c', dim: '18 cm × 35.6 cm', w: 480, h: 970, m: ['Solid grey base', 'Glue strokes', 'Inverse poster colour application', 'Watercolour', 'Glitter and paint layered with basic cutout', 'Cutwork layered on circle texture'] },
+  { k: 'd', dim: '18 cm × 35.6 cm', w: 424, h: 880, m: ['Solid yellow background', 'Polymer clay over paint', 'Mould-it clay with poster colour brushstrokes', 'Cutwork layered with tricolour texture', 'Bead stickers and small beads painted with acrylic', 'Acrylic strokes with white pen detailing'] },
+  { k: 'e', dim: '18 cm × 35.6 cm', w: 468, h: 932, m: ['Poster colour brushstrokes in blue and white', 'Polymer clay raised stroke effect', 'Acrylic on oil pastels', 'Painted beads on black-on-black paper cutout', 'Glue strokes'] },
+  { k: 'f', dim: '18 cm × 35.6 cm', w: 516, h: 1100, m: ['Blue-green poster colour brushstrokes', 'Black acrylic liner on black poster colour', 'Glue texture', 'White beads'] },
+  { k: 'g', dim: '35 cm × 36.3 cm', w: 1041, h: 1065, m: ['Previous composition extended across the whole layout', 'Black replaced with blue', 'Colour palette, textures and materials retained'] },
+  { k: 'h', dim: '35 cm × 36.3 cm', w: 989, h: 965, m: ['Acrylic on canvas', 'Texture built through brushstrokes in the paint itself'] },
+  { k: 'i', dim: '35 cm × 36.3 cm', w: 1044, h: 1066, m: ['Canvas sheet', 'Distemper base of textured brushstrokes', 'Acrylic over the textured base'] },
+];
+(() => {
+  const st = document.querySelector('[data-comps]');
+  st.innerHTML = COMPS.map(c => `<figure class="slide" data-dim="${c.dim}"><img loading="lazy" src="img/sg/composition-${c.k}.webp" width="${c.w}" height="${c.h}" alt="Coloured composition">
+    <div class="ov" aria-hidden="true"><button class="x" aria-label="Close" tabindex="-1">×</button><i>${c.dim}</i><ul>${c.m.map(x => `<li>${x}</li>`).join('')}</ul></div></figure>`).join('')
+    + `<div class="ctrl"><button class="arr prev" aria-label="Previous composition"><svg><use href="#tri"/></svg></button><button class="arr next" aria-label="Next composition"><svg><use href="#tri"/></svg></button></div>`;
+})();
+
+$$('[data-flow]').forEach(flow => {
+  const stage = flow.querySelector('.stage'), slides = $$('.slide', stage), cap = flow.querySelector('.cap');
+  const info = flow.hasAttribute('data-info'), N = slides.length, AUTO = +flow.dataset.auto || 0;
+  let cur = 0, timer = 0, paused = false;
+  vis.observe(flow);
+  // each slide's ratio comes from its img attributes, so layout never waits for loading
+  const ratio = slides.map(s => { const i = s.querySelector('img'); return (+i.getAttribute('width')) / (+i.getAttribute('height')); });
+  function layout() {
+    const H = stage.clientHeight, W = stage.clientWidth, gap = Math.max(18, W * .025);
+    const w = i => ratio[i] * H;
+    slides.forEach((s, i) => {
+      let d = ((i - cur) % N + N) % N; if (d > N / 2) d -= N;
+      const sc = d === 0 ? 1 : .78;
+      let off = 0;
+      if (d !== 0) {
+        const sgn = Math.sign(d);
+        off = sgn * (w(cur) / 2 + gap);
+        for (let k = 1; k < Math.abs(d); k++) { const j = ((cur + sgn * k) % N + N) % N; off += sgn * (w(j) * .78 + gap); }
+        off += sgn * w(i) * .78 / 2;
+      }
+      s.style.width = w(i) + 'px';
+      s.style.transform = `translateX(calc(-50% + ${off}px)) scale(${sc})`;
+      s.style.opacity = Math.abs(d) > 2 ? 0 : (d === 0 ? 1 : .55);
+      s.style.zIndex = 10 - Math.abs(d);
+      s.style.pointerEvents = Math.abs(d) > 2 ? 'none' : '';
+      s.classList.toggle('cur', d === 0); s.classList.toggle('info', info && d === 0);
+      s.setAttribute('aria-hidden', d !== 0);
+    });
+    cap.textContent = slides[cur].dataset.dim || '';
+  }
+  function go(i) { slides[cur].classList.remove('open'); cur = (i % N + N) % N; layout(); restart(); }
+  function restart() { clearInterval(timer); if (AUTO && !RM) timer = setInterval(() => { if (!paused && inView(flow) && !slides[cur].classList.contains('open')) go(cur + 1); }, AUTO); }
+  const pvB = flow.querySelector('.prev'), nxB = flow.querySelector('.next');
+  if (pvB) pvB.addEventListener('click', e => { e.stopPropagation(); go(cur - 1); });
+  if (nxB) nxB.addEventListener('click', e => { e.stopPropagation(); go(cur + 1); });
+  slides.forEach((s, i) => s.addEventListener('click', e => {
+    if (i !== cur) { go(i); return; }
+    if (flow.hasAttribute('data-zoom')) { const im = s.querySelector('img'); window.__openArt && window.__openArt(im.dataset.full || im.src, im.alt); return; }
+    if (info) { s.classList.toggle('open'); s.querySelector('.ov').setAttribute('aria-hidden', !s.classList.contains('open')); }
+  }));
+  flow.addEventListener('mouseenter', () => paused = true); flow.addEventListener('mouseleave', () => paused = false);
+  // swipe
+  let sx = null; stage.addEventListener('pointerdown', e => sx = e.clientX);
+  stage.addEventListener('pointerup', e => { if (sx !== null && Math.abs(e.clientX - sx) > 40) go(cur + (e.clientX < sx ? 1 : -1)); sx = null; });
+  flow.tabIndex = 0; flow.setAttribute('aria-roledescription', 'carousel');
+  flow.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
+  addEventListener('resize', layout); layout(); restart();
+});
+
+/* ================= changing frame (paintings) ================= */
+$$('[data-frame]').forEach(fr => {
+  const ims = $$('img', fr); let i = 0; vis.observe(fr);
+  if (!RM) setInterval(() => { if (!inView(fr)) return; ims[i].classList.remove('on'); i = (i + 1) % ims.length; ims[i].loading = 'eager'; ims[i].classList.add('on'); }, 3200);
+});
+
+/* ================= marquee rows ================= */
+$$('[data-marq]').forEach(mq => {
+  const track = mq.querySelector('.track'), speed = +mq.dataset.speed || 35;
+  const orig = [...track.children]; orig.forEach(f => { const c = f.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelector('img').alt = ''; track.appendChild(c); });
+  let x = 0, last = 0, hold = 0, tween = null, setW = 0; vis.observe(mq);
+  const measure = () => { setW = track.scrollWidth / 2; };
+  $$('img', track).forEach(im => im.addEventListener('load', measure)); measure(); addEventListener('resize', measure);
+  function step(t) {
+    const dt = Math.min(.05, (t - (last || t)) / 1000); last = t;
+    if (tween) {
+      tween.t += dt / .7; const k = Math.min(1, tween.t), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      x = tween.from + (tween.to - tween.from) * e; if (k >= 1) tween = null;
+    } else if (!RM && inView(mq) && hold <= 0) x -= speed * dt;
+    if (hold > 0) hold -= dt;
+    if (setW) { while (x <= -setW) x += setW; while (x > 0) x -= setW; }
+    track.style.transform = `translateX(${x}px)`;
+    requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+  const itemW = () => { const f = track.children[0]; return f.offsetWidth + parseFloat(getComputedStyle(track).columnGap || 22); };
+  // sketches open full-screen on click (a drag on touch screens does not count as a click)
+  if (mq.hasAttribute('data-zoom')) {
+    let dx = 0, px = 0;
+    track.addEventListener('pointerdown', e => { px = e.clientX; dx = 0; });
+    track.addEventListener('pointermove', e => { dx = Math.max(dx, Math.abs(e.clientX - px)); });
+    track.addEventListener('click', e => {
+      const im = e.target.closest('figure') && e.target.closest('figure').querySelector('img');
+      if (!im || dx > 8) return;
+      window.__openArt && window.__openArt(im.dataset.full || im.src, im.alt || 'Post-Impressionism sketch');
+    });
+  }
+  mq.addEventListener('mouseenter', () => hold = 1e9); mq.addEventListener('mouseleave', () => hold = 0);
+  // drag on touch
+  let sx = null, sx0 = 0; const view = mq.querySelector('.view');
+  view.addEventListener('pointerdown', e => { sx = e.clientX; sx0 = x; hold = 1e9; });
+  addEventListener('pointermove', e => { if (sx !== null && e.pointerType !== 'mouse') x = sx0 + (e.clientX - sx); });
+  addEventListener('pointerup', () => { if (sx !== null) { sx = null; hold = 2; } });
+});
+
+/* ================= textures: flip cards ================= */
+const TEX = [
+  ['Mushroom', 'Paint-Dipped Thread Pull, Tissue Texture, Cutwork & Paper Coiling'],
+  ['Mushroom', 'Wall Texture, Wet-on-Wet Watercolour, Cutwork & Pin Hole Paper Layering'],
+  ['Mushroom', 'White-on-White'],
+  ['Ocean', 'Marbling, Watercolour Layering & Cutwork Composition'],
+  ['Ocean', 'Sponge Texture, Bubble Wrap, Tissue, Soft Pastels, Paper Coiling & Etched Cutwork'],
+  ['Ocean', 'Wet-on-Wet Acrylic, Bubble Wrap & Plastic Sheet Texture, Plaster of Paris, Oil Pastels & Thread Work'],
+  ['Ocean', 'White-on-White Plaster of Paris Waves, OHP Layering & Paper Cutwork'],
+  ['Yoyo', 'Acrylic on Oil Pastels & Glass Paint on OHP'],
+  ['Popsicle', 'Oil & Poster Colour Marbling, Glass Paint on OHP & Bead Embellishments'],
+  ['Bubbles', 'Glass Paint on OHP & Cutwork'],
+  ['Mushroom', 'Fan Fold, Burnt Tissue and Poster Colour'],
+  ['Mushroom', 'Poster Colour Marbling, Cut Paper with Tissue Texture'],
+  ['Yo-yo', 'Object Impression with Acrylic & Thread Work'],
+  ['Bubbles', 'White-on-White'],
+  ['Ocean', 'Stippling with Sketch Pen'],
+  ['Ocean', 'Watercolour & Acrylic on Plastic'],
+  ['Popsicle', 'Poster Colour with Tissue Texture'],
+  ['Mushroom', 'Plaster of Paris, Tissue and Thread'],
+];
+(() => {
+  const g = document.querySelector('[data-tex]');
+  g.innerHTML = TEX.map(([t, m], i) => `<button class="card rv" type="button" aria-pressed="false" aria-label="${t} texture. Click to see materials.">
+    <span class="in"><span class="f" style="background:url(img/sg/textures.webp) ${(i % 6) * 20}% ${Math.floor(i / 6) * 50}% / 600% 300% no-repeat"></span>
+    <span class="b"><b>${t}</b><span>${m}</span></span></span></button>`).join('');
+  $$('.card', g).forEach((c, i) => { c.style.transitionDelay = (i % 6) * 60 + 'ms'; io.observe(c);
+    c.addEventListener('click', () => { const on = c.classList.toggle('flipped'); c.setAttribute('aria-pressed', on); c.setAttribute('aria-label', on ? `${TEX[i][0]}: ${TEX[i][1]}. Click to flip back.` : `${TEX[i][0]} texture. Click to see materials.`); });
+  });
+})();
+
+/* ================= coordinates: eight prints edge to edge on the moving band; click one for its repeat unit ================= */
+(() => {
+  const G = { cm: ['Checks & motifs', 'Check and motif-based coordinates were explored through grids and repeated forms to create structured supporting patterns.'],
+              st: ['Stripes', 'Stripe-based coordinates were explored by deriving variations through line, rhythm, and motif integration to create supporting patterns for the primary print.'] };
+  const C = [
+    ['tartan', 'Tartan Plaid', 'Characterized by varying band widths and symmetrical check formations', '12 cm × 10.75 cm', 'cm'],
+    ['dots', 'Yellow Abstract Dots', 'Yellow forms explored as scattered pattern', '20 cm × 14.14 cm', 'cm'],
+    ['tricolour', 'Tricolour Grid', 'Grid structure created using three colour variations', '16.51 cm × 31.87 cm', 'cm'],
+    ['harlequin', 'Bicolour Harlequin', 'Two-colour diamond arrangement inspired by harlequin patterns', '5.88 cm × 10.25 cm', 'cm'],
+    ['lemon', 'Roman Stripe with Lemon Motif', 'Lemon motifs arranged in a brick repeat', '10 cm × 10.5 cm', 'st'],
+    ['diamond', 'Roman Stripe with Diamond Motif', 'Striped arrangement with geometric motif integration', '9.97 cm × 7.84 cm', 'st'],
+    ['barcode', 'Barcode Stripe', 'Stripes with varying line thickness and spacing', '16 cm × 11.3 cm', 'st'],
+    ['pinstripe', 'Pinstripe', 'Thin, closely spaced linear stripes', '1 cm × 12 cm', 'st']];
+  const belt = document.querySelector('[data-belt]'), band = belt.parentNode;
+  const intro = document.querySelector('.ci-intro'), card = document.querySelector('.ci-card');
+  let cur = -1;
+  function build() {
+    const h = band.clientHeight, one = h * C.length;
+    const reps = Math.max(1, Math.ceil(innerWidth / one));
+    const tiles = (hid) => Array.from({ length: reps }, () => C.map((c, i) =>
+      `<button type="button" class="tile${i === cur ? ' on' : ''}" data-i="${i}"${hid ? ' tabindex="-1"' : ''} aria-label="${c[1]}: show the repeat unit"><img src="img/sg/co/f-${c[0]}.webp" alt=""></button>`).join('')).join('');
+    belt.innerHTML = `<div class="set">${tiles(false)}</div><div class="set" aria-hidden="true">${tiles(true)}</div>`;
+    belt.style.setProperty('--dur', (one * reps / 40).toFixed(1) + 's');   // ~40 px per second
+  }
+  function show(i) {
+    cur = i; const c = C[i];
+    belt.querySelectorAll('.tile').forEach(t => t.classList.toggle('on', +t.dataset.i === i));
+    const img = card.querySelector('.ci-unit img');
+    img.src = `img/sg/co/u-${c[0]}.webp`; img.alt = `${c[1]} repeat unit, ${c[3]}`;
+    card.querySelector('.ci-k').textContent = `${G[c[4]][0]} · ${String(i + 1).padStart(2, '0')} / 08`;
+    card.querySelector('.ci-n').textContent = c[1];
+    card.querySelector('.ci-d').textContent = c[2];
+    card.querySelector('.ci-s').textContent = 'Repeat unit · ' + c[3];
+    card.querySelector('.ci-g').textContent = G[c[4]][1];
+    intro.hidden = true; card.hidden = false;
+    card.style.animation = 'none'; card.offsetWidth; card.style.animation = '';
+  }
+  belt.addEventListener('click', e => { const t = e.target.closest('.tile'); if (t) show(+t.dataset.i); });
+  build(); let tm; addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(build, 150); });
+})();
+
+/* ================= final print on repeat: tile at the same scale as the 1 m print ================= */
+(() => {
+  const rep = document.querySelector('.repeat');
+  // a 1 m square shown at up to 780px wide; the 71.63 cm unit keeps that scale
+  const set = () => { const w = Math.min(780, innerWidth * .88, innerHeight * .82); rep.style.setProperty('--tile', (w * .7163).toFixed(1) + 'px'); };
+  set(); addEventListener('resize', set);
+  // a very slow drift so the continuity of the repeat can be seen
+  let p = 0, last = 0; vis.observe(rep);
+  function drift(t) { const dt = Math.min(.05, (t - (last || t)) / 1000); last = t; if (!RM && inView(rep)) { p += dt * 14; rep.style.backgroundPosition = `${-p}px ${-p * .35}px`; } requestAnimationFrame(drift); }
+  requestAnimationFrame(drift);
+})();
+
+/* ================= colourways ================= */
+(() => {
+  const names = ['Blue', 'Purple', 'Orange', 'Black'];
+  const btn = $$('.sq button'), big = $$('.cw .big div'), nm = document.querySelector('.cw .name');
+  btn.forEach((b, i) => b.addEventListener('click', () => {
+    btn.forEach((x, j) => x.setAttribute('aria-pressed', i === j));
+    big.forEach((x, j) => x.classList.toggle('on', i === j));
+    nm.textContent = names[i];
+  }));
+})();
+
+/* ================= book preview ================= */
+(() => {
+  const book = document.querySelector('[data-book]'), N = 78;
+  const src = i => `img/sg/book/page-${String(i).padStart(2, '0')}.jpg`;
+  const spread = book.querySelector('.spread'), single = book.querySelector('.single'), count = book.querySelector('.count');
+  const prev = book.querySelector('.prev'), next = book.querySelector('.next');
+  // desktop: 39 leaves (cover alone on the right, then even|odd spreads, back cover alone on the left); leaf k carries page 2k+1 on the front and 2k+2 on the back
+  const L = N / 2; const leaves = [];
+  for (let k = 0; k < L; k++) {
+    const lf = document.createElement('div'); lf.className = 'leaf';
+    lf.innerHTML = `<div class="pg front"><img alt="Page ${2 * k + 1}" loading="lazy" data-src="${src(2 * k + 1)}"></div><div class="pg back"><img alt="Page ${2 * k + 2}" loading="lazy" data-src="${src(2 * k + 2)}"></div>`;
+    spread.appendChild(lf); leaves.push(lf);
+  }
+  let turned = 0;   // number of leaves turned (0..39)
+  const load = img => { if (img && !img.src) img.src = img.dataset.src; };
+  function deskRender() {
+    leaves.forEach((lf, k) => {
+      lf.classList.toggle('turned', k < turned);
+      lf.style.zIndex = k < turned ? k + 1 : L - k + L;
+    });
+    // load pages near the open spread
+    for (let k = Math.max(0, turned - 2); k < Math.min(L, turned + 3); k++) $$('img', leaves[k]).forEach(load);
+    const left = turned * 2, right = left + 1;
+    count.textContent = turned === 0 ? `cover · 1 / ${N}` : turned === L ? `back cover · ${N} / ${N}` : `pages ${left}–${right} / ${N}`;
+    spread.classList.toggle('closed-front', turned === 0); spread.classList.toggle('closed-back', turned === L);
+    prev.disabled = turned === 0; next.disabled = turned === L;
+  }
+  leaves.forEach((lf, k) => lf.addEventListener('click', () => { turned = k < turned ? k : k + 1; deskRender(); }));
+  // single-page (narrow screens)
+  const sps = []; for (let i = 1; i <= N; i++) { const d = document.createElement('div'); d.className = 'sp'; d.innerHTML = `<img alt="Page ${i}" loading="lazy" data-src="${src(i)}">`; single.appendChild(d); sps.push(d); }
+  let pg = 0;
+  function singleRender() {
+    sps.forEach((d, i) => { d.classList.toggle('gone', i < pg); d.style.zIndex = N - i; d.style.visibility = (i >= pg - 1 && i <= pg + 1) ? 'visible' : 'hidden'; d.style.boxShadow = i === pg ? '' : 'none'; if (Math.abs(i - pg) <= 2) load(d.querySelector('img')); });
+    count.textContent = `page ${pg + 1} / ${N}`; prev.disabled = pg === 0; next.disabled = pg === N - 1;
+  }
+  single.addEventListener('click', () => { if (pg < N - 1) { pg++; singleRender(); } });
+  const isDesk = () => getComputedStyle(book.querySelector('.desk')).display !== 'none';
+  const render = () => isDesk() ? deskRender() : singleRender();
+  prev.addEventListener('click', () => { if (isDesk()) { turned = Math.max(0, turned - 1); } else pg = Math.max(0, pg - 1); render(); });
+  next.addEventListener('click', () => { if (isDesk()) { turned = Math.min(L, turned + 1); } else pg = Math.min(N - 1, pg + 1); render(); });
+  // swipe and keys
+  let sx = null; book.addEventListener('pointerdown', e => sx = e.clientX);
+  book.addEventListener('pointerup', e => { if (sx !== null && Math.abs(e.clientX - sx) > 50) (e.clientX < sx ? next : prev).click(); sx = null; });
+  book.tabIndex = 0; book.addEventListener('keydown', e => { if (e.key === 'ArrowRight') next.click(); if (e.key === 'ArrowLeft') prev.click(); });
+  addEventListener('resize', render); render();
+  // enlarged view of the open spread / page
+  const lb = document.querySelector('.lb'), lbp = lb.querySelector('.pages');
+  book.querySelector('.zoom').addEventListener('click', () => {
+    let ps;
+    if (isDesk()) { ps = turned === 0 ? [1] : turned === L ? [N] : [turned * 2, turned * 2 + 1]; } else ps = [pg + 1];
+    lbp.innerHTML = ps.map(i => `<img src="${src(i)}" alt="Page ${i}">`).join('');
+    lb.classList.remove('art', 'actual'); lb.querySelector('.hint').textContent = '';
+    lb.classList.toggle('two', ps.length === 2); lb.classList.add('on'); lb.querySelector('.close').focus();
+  });
+  // single artwork (ikat sketches): fit to screen, click it for actual size
+  window.__openArt = (url, alt) => {
+    lbp.innerHTML = `<img src="${url}" alt="${alt || ''}">`;
+    lb.classList.remove('two', 'actual'); lb.classList.add('art', 'on');
+    lb.querySelector('.hint').textContent = 'click the sketch to see it at full size';
+    lbp.querySelector('img').addEventListener('click', e => { e.stopPropagation(); lb.classList.toggle('actual'); });
+    lb.querySelector('.close').focus();
+  };
+  const closeLb = () => lb.classList.remove('on', 'actual');
+  lb.querySelector('.close').addEventListener('click', closeLb);
+  lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+  // start loading the first spread when the section comes near
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { render(); o.disconnect(); } }, { rootMargin: '600px' }).observe(book);
+})();
+})();
+</script>
+<script>
+/* ================= apparel mapping: croquis that strike a pose =================
+   Each croquis is the original artwork drawn on a fine mesh. A hidden skeleton bends the mesh
+   at the neck, shoulders, elbows, hips and knees, so the drawing itself changes pose; nothing
+   is redrawn. Poses are taken from the reference video. Click a croquis to pose, again to rest. */
+(() => {
+  const POSES = {
+    // 1 · hip pop, weight on one leg, head turned over the shoulder
+    1: { support: 'L', root: 5, spine: -9, head: 9, thL: -5, shinL: 0, thR: -3, shinR: 16, uaR: -10, faR: 14 },
+    // 2 · hip pop (as croquis 1): weight on one leg, other knee bent in, head turned over the shoulder
+    2: { support: 'L', root: 5, spine: -9, head: 9, thL: -5, shinL: 0, thR: -3, shinR: 14, uaR: -10, faR: 14 },
+    // 3 · crossed knee (as croquis 4): knee crossing in front, glancing back over the shoulder
+    3: { support: 'L', root: 3, spine: -5, head: -9, thL: -3, shinL: 0, thR: 10, shinR: -17, uaR: -7, faR: 9 },
+    // 4 · crossed knee, glancing back over the shoulder
+    4: { support: 'L', root: 3, spine: -5, head: -9, thL: -3, shinL: 0, thR: 9, shinR: -16, uaR: -7, faR: 9 },
+    // 5 · mid-twirl: skirt swings, hair tossed, one foot stepping out
+    5: { support: 'L', root: 7, spine: -8, head: 12, thL: -7, shinL: 0, thR: -7, shinR: -9, uaR: -8, faR: 10 },
+  };
+  // bones that start a beat later, for follow-through
+  const DELAY = { root: 0, spine: 40, thL: 30, thR: 30, shinL: 70, shinR: 70, uaL: 80, uaR: 80, faL: 130, faR: 130, head: 150 };
+  // painter's order when limbs overlap: back leg, back arm, body, front leg, head, front arm
+  const LAYER = { thL: 0, shinL: 0, uaL: 1, faL: 1, root: 2, spine: 2, thR: 3, shinR: 3, head: 4, uaR: 5, faR: 5 };
+  const DUR = 950;
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+  const VS = `#version 300 es
+  in vec2 p; in vec2 uv; uniform vec2 sz; uniform vec2 off; out vec2 v;
+  void main(){ v = uv; vec2 q = (p + off) / sz; gl_Position = vec4(q.x * 2. - 1., 1. - q.y * 2., 0, 1); }`;
+  const FS = `#version 300 es
+  precision mediump float; in vec2 v; uniform sampler2D t; out vec4 o;
+  void main(){ o = texture(t, v); }`;
+
+  function unpack(b64, n, T) { const s = atob(b64), a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return T === 'bits' ? a : a; }
+
+  function setup(btn, R, bones, img, f) {
+    const J = R.joints, W = R.W, H = R.H, step = R.step, cols = R.cols, rows = R.rows;
+    const PADX = W * .32, PADY = H * .04;                  // room for a kicked leg or swinging skirt
+    const cv = document.createElement('canvas'); cv.className = 'mesh'; cv.setAttribute('aria-hidden', 'true');
+    cv.style.cssText = `position:absolute;left:${-PADX / W * 100}%;top:${-PADY / H * 100}%;width:${(W + 2 * PADX) / W * 100}%;height:${(H + 2 * PADY) / H * 100}%;pointer-events:none;`;
+    const gl = cv.getContext('webgl2', { premultipliedAlpha: true, antialias: true, alpha: true });
+    if (!gl) return null;
+    const fig = btn.querySelector('.fig'); fig.appendChild(cv);
+
+    // mesh
+    const nV = rows * cols, idx = unpack(R.idx), wts = unpack(R.wts), cellBits = unpack(R.cells);
+    const rest = new Float32Array(nV * 2), uv = new Float32Array(nV * 2);
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const k = r * cols + c, x = c * step, y = r * step; rest[2 * k] = x; rest[2 * k + 1] = y; uv[2 * k] = x / W; uv[2 * k + 1] = y / H;
+    }
+    const bIndex = {}; bones.forEach((b, i) => bIndex[b[0]] = i);
+    // triangles, sorted by the layer of their dominant bone
+    const tris = [];
+    for (let r = 0; r < rows - 1; r++) for (let c = 0; c < cols - 1; c++) {
+      const ci = r * (cols - 1) + c; if (!(cellBits[ci >> 3] & (128 >> (ci & 7)))) continue;
+      const a = r * cols + c, b = a + 1, d = a + cols, e = d + 1;
+      const lay = Math.max(...[a, b, d, e].map(v => LAYER[bones[idx[3 * v]][0]]));
+      tris.push([lay, a, b, d, b, e, d]);
+    }
+    tris.sort((x, y) => x[0] - y[0]);
+    const ind = new Uint16Array(tris.length * 6); tris.forEach((t, i) => ind.set(t.slice(1), i * 6));
+
+    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); gl.useProgram(pr);
+    const pb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, pb); gl.bufferData(gl.ARRAY_BUFFER, rest, gl.DYNAMIC_DRAW);
+    const lp = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp, 2, gl.FLOAT, false, 0, 0);
+    const ub = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, ub); gl.bufferData(gl.ARRAY_BUFFER, uv, gl.STATIC_DRAW);
+    const lu = gl.getAttribLocation(pr, 'uv'); gl.enableVertexAttribArray(lu); gl.vertexAttribPointer(lu, 2, gl.FLOAT, false, 0, 0);
+    const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, ind, gl.STATIC_DRAW);
+    const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.uniform2f(gl.getUniformLocation(pr, 'sz'), W + 2 * PADX, H + 2 * PADY);
+    gl.uniform2f(gl.getUniformLocation(pr, 'off'), PADX, PADY);
+
+    // forward kinematics: 2x3 affine per bone
+    const pivot = b => b[0] === 'root' ? J.pelvis : J[b[2]];
+    function mats(ang) {
+      const M = [];
+      bones.forEach((b, i) => {
+        const th = (ang[b[0]] || 0) * Math.PI / 180, c = Math.cos(th), s = Math.sin(th), [px, py] = pivot(b);
+        const L = [c, -s, s, c, px - c * px + s * py, py - s * px - c * py];   // rotate about pivot
+        M[i] = b[1] < 0 ? L : mul(M[b[1]], L);
+      });
+      return M;
+    }
+    const mul = (A, B) => [A[0] * B[0] + A[1] * B[2], A[0] * B[1] + A[1] * B[3], A[2] * B[0] + A[3] * B[2], A[2] * B[1] + A[3] * B[3],
+                           A[0] * B[4] + A[1] * B[5] + A[4], A[2] * B[4] + A[3] * B[5] + A[5]];
+    const ap = (M, [x, y]) => [M[0] * x + M[1] * y + M[4], M[2] * x + M[3] * y + M[5]];
+    const pos = new Float32Array(nV * 2);
+    function draw(ang, support) {
+      const M = mats(ang);
+      // keep the standing foot planted where it was drawn
+      const feet = support === 'both' ? ['L', 'R'] : [support];
+      let dx = 0, dy = 0;
+      feet.forEach(s => { const q = ap(M[bIndex['shin' + s]], J['an' + s]); dx += J['an' + s][0] - q[0]; dy += J['an' + s][1] - q[1]; });
+      dx /= feet.length; dy /= feet.length;
+      for (let v = 0; v < nV; v++) {
+        const x = rest[2 * v], y = rest[2 * v + 1]; let X = 0, Y = 0;
+        for (let k = 0; k < 3; k++) {
+          const w = wts[3 * v + k]; if (!w) continue; const m = M[idx[3 * v + k]];
+          X += w * (m[0] * x + m[1] * y + m[4]); Y += w * (m[2] * x + m[3] * y + m[5]);
+        }
+        pos[2 * v] = X / 255 + dx; pos[2 * v + 1] = Y / 255 + dy;
+      }
+      const dpr = Math.min(2, devicePixelRatio || 1), cw = Math.round(cv.clientWidth * dpr), ch = Math.round(cv.clientHeight * dpr);
+      if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; }
+      gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.bindBuffer(gl.ARRAY_BUFFER, pb); gl.bufferSubData(gl.ARRAY_BUFFER, 0, pos);
+      gl.drawElements(gl.TRIANGLES, ind.length, gl.UNSIGNED_SHORT, 0);
+    }
+
+    const P = POSES[f], names = bones.map(b => b[0]);
+    let cur = Object.fromEntries(names.map(n => [n, 0])), from = { ...cur }, to = { ...cur }, t0 = 0, raf = 0, posed = false;
+    function frame(now) {
+      const el = now - t0; let done = true;
+      names.forEach(n => {
+        const u = Math.min(1, Math.max(0, (el - (DELAY[n] || 0)) / DUR)); if (u < 1) done = false;
+        cur[n] = from[n] + (to[n] - from[n]) * ease(u);
+      });
+      draw(cur, P.support);
+      raf = done ? 0 : requestAnimationFrame(frame);
+    }
+    function go(on) {
+      posed = on; from = { ...cur }; to = Object.fromEntries(names.map(n => [n, on ? (P[n] || 0) : 0]));
+      btn.dataset.p = on ? '1' : '0'; btn.setAttribute('aria-pressed', on);
+      if (RM) { cur = { ...to }; draw(cur, P.support); return; }
+      t0 = performance.now(); if (!raf) raf = requestAnimationFrame(frame);
+    }
+    btn.addEventListener('click', () => go(!posed));
+    addEventListener('resize', () => draw(cur, P.support));
+    draw(cur, P.support);
+    btn.classList.add('rigged');
+    return { go };
+  }
+
+  const models = [...document.querySelectorAll('.model[data-f]')];
+  if (!models.length) return;
+  fetch('img/sg/croquis-rig.json').then(r => r.json()).then(RIG => {
+    models.forEach(btn => {
+      const f = +btn.dataset.f, img = new Image();
+      img.onload = () => { try { setup(btn, RIG[f], RIG.bones, img, f); } catch (e) { /* static drawing stays */ } };
+      img.src = `img/sg/croquis-${f}.webp`;
+    });
+  }).catch(() => {});
+})();
+</script>
+</body>
+</html>

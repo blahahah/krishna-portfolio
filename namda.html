@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Namda · Craft Branding · Krishna</title>
+<meta name="description" content="Namda, felted by Kutch: a craft branding project by Krishna for Kutch's felt tradition, with a logo, brochure, poster and magazine article.">
+<style>
+@font-face{font-family:Poppins;font-style:normal;font-weight:300;font-display:swap;src:url(fonts/poppins-latin-300-normal.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/poppins-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/poppins-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/poppins-latin-600-normal.woff2) format('woff2')}
+:root{ --bg:#E6E1D8; --ink:#2a2723; --ink2:#6b665e; --line:rgba(42,39,35,.16); --font:"Poppins", system-ui, -apple-system, "Segoe UI", sans-serif; }
+*{ box-sizing:border-box; }
+html{ background:var(--bg); overflow-x:clip; }
+body{ margin:0; font-family:var(--font); color:var(--ink); background:var(--bg); -webkit-font-smoothing:antialiased; }
+img{ max-width:100%; display:block; }
+a{ color:inherit; }
+button{ font-family:var(--font); }
+.vh{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+/* ---------- nav (same as the portfolio); over the loom it turns clear with light type ---------- */
+#nav{ position:fixed; top:0; left:0; right:0; z-index:60; display:flex; justify-content:space-between; align-items:center; padding:12px clamp(16px,3vw,40px);
+  background:rgba(230,225,216,.94); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); transition:background .4s ease, color .4s ease; }
+#nav.over{ background:linear-gradient(rgba(20,14,10,.42),rgba(20,14,10,0)); backdrop-filter:none; -webkit-backdrop-filter:none; color:#f4efe6; }
+#nav .me{ display:flex; align-items:center; gap:8px; text-decoration:none; font:500 16px var(--font); }
+#nav .links{ display:flex; gap:clamp(16px,3vw,34px); align-items:center; }
+#nav .links a{ position:relative; text-decoration:none; font:400 15px/1 var(--font); padding:6px 4px; }
+#nav .links a svg, #nav .dd-btn svg.r{ position:absolute; left:-10px; top:-3px; width:calc(100% + 20px); height:calc(100% + 6px); pointer-events:none; overflow:visible;
+  fill:none; stroke:var(--c); stroke-width:1.6; stroke-linecap:round; stroke-dasharray:240; stroke-dashoffset:240; transition:stroke-dashoffset .45s ease; }
+#nav .links a:hover svg, #nav .dd-btn:hover svg.r, #nav .dd.open svg.r{ stroke-dashoffset:0; }
+#nav .dd{ position:relative; }
+#nav .dd-btn{ position:relative; display:flex; align-items:center; gap:6px; border:0; background:none; color:inherit; cursor:pointer; font:400 15px/1 var(--font); padding:6px 4px; }
+#nav .caret{ width:9px; height:9px; transition:rotate .3s ease; }
+#nav .dd.open .caret{ rotate:180deg; }
+#nav .dd-menu{ position:absolute; top:calc(100% + 12px); left:50%; translate:-50% -6px; min-width:150px; display:flex; flex-direction:column; padding:8px 0;
+  background:#E6E1D8; box-shadow:0 14px 30px -14px rgba(0,0,0,.35), 0 0 0 1px rgba(0,0,0,.06); opacity:0; visibility:hidden; transition:opacity .25s ease, translate .25s ease, visibility .25s; }
+#nav .dd.open .dd-menu{ opacity:1; visibility:visible; translate:-50% 0; }
+#nav .dd-menu a{ padding:10px 20px; font:400 14px/1.2 var(--font); color:#2a2723; text-decoration:none; letter-spacing:.02em; white-space:nowrap; }
+#nav .dd-menu a.dd-sub{ padding:6px 20px 6px 32px; font-size:13px; color:#6b665e; }
+#nav .dd-menu a:hover, #nav .dd-menu a:focus-visible{ background:rgba(0,0,0,.05); outline:none; }
+
+
+/* ================= this project: the Namda identity's own colours ================= */
+:root{ --maroon:#6a1c1d; --cream:#f8debd; --green:#25351a; --orange:#e04e20; --gutter:clamp(18px,4vw,60px); }
+.rv{ opacity:0; transform:translateY(18px); transition:opacity 1s ease, transform 1s ease; }
+.rv.in{ opacity:1; transform:none; }
+.sec{ padding:clamp(90px,11vw,150px) var(--gutter) 0; }
+.wrap{ max-width:1240px; margin:0 auto; }
+.h{ margin:0; text-align:center; font:600 clamp(28px,3.6vw,46px)/1.05 var(--font); letter-spacing:.06em; text-transform:uppercase; color:var(--maroon); }
+.sub{ margin:10px 0 0; text-align:center; font:300 clamp(16px,1.4vw,20px) var(--font); color:var(--ink); }
+.note{ margin:10px auto 0; text-align:center; font:300 13px/1.5 var(--font); color:var(--ink2); max-width:46em; }
+.k{ margin:0 0 10px; font:500 11.5px var(--font); letter-spacing:.28em; text-transform:uppercase; color:var(--ink2); }
+figure{ margin:0; }
+.cap{ margin-top:10px; font:400 12.5px/1.45 var(--font); color:var(--ink2); }
+.cap b{ display:block; font-weight:500; color:var(--ink); }
+.zoom{ cursor:zoom-in; }
+
+/* ================= landing ================= */
+#hero{ min-height:100vh; min-height:100svh; background:var(--maroon); color:var(--cream); display:grid; place-items:center; text-align:center; padding:clamp(90px,12vh,130px) var(--gutter) clamp(40px,6vh,70px); position:relative; overflow:hidden; }
+#hero .logo{ width:min(76vw, 900px); aspect-ratio:1134 / 460; background:url(nd/logos.webp) 0 0 / 100% 400% no-repeat; }
+#hero .k{ color:rgba(248,222,189,.65); margin-top:clamp(26px,4vh,44px); }
+#hero .x{ margin:0; font:300 clamp(14px,1.15vw,16px)/1.6 var(--font); color:rgba(248,222,189,.85); }
+#hero .tri{ position:absolute; width:clamp(60px,7vw,110px); aspect-ratio:1; opacity:.18; }
+
+/* ================= kutch: the craft, and the visit ================= */
+.about{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:clamp(24px,4vw,64px); align-items:center; margin-top:clamp(30px,4vw,48px); }
+.about p.t{ margin:0 0 14px; font:300 clamp(14.5px,1.12vw,16.5px)/1.7 var(--font); color:var(--ink); text-wrap:pretty; }
+.about p.t:first-child{ font-size:clamp(17px,1.45vw,21px); line-height:1.55; }
+.about .regions{ margin:18px 0 0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; border-top:1px solid var(--line); padding-top:16px; }
+.about .regions b{ display:block; font:500 14px var(--font); color:var(--maroon); }
+.about .regions span{ font:300 12.5px/1.45 var(--font); color:var(--ink2); }
+.about figure img{ width:100%; height:auto; display:block; }
+.visit{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:clamp(8px,1vw,14px); margin-top:clamp(40px,5vw,70px); }
+.visit figure{ position:relative; }
+.visit img{ width:100%; height:auto; aspect-ratio:4 / 5; object-fit:cover; display:block; }
+.visit figcaption{ margin-top:8px; font:400 12px/1.4 var(--font); color:var(--ink2); }
+.visit figcaption b{ display:block; font:500 11px var(--font); letter-spacing:.18em; color:var(--maroon); margin-bottom:2px; }
+
+/* ================= ideation ================= */
+.ide{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(10px,1.4vw,20px); margin-top:clamp(30px,4vw,48px); }
+.ide.two{ grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:clamp(10px,1.4vw,20px); }
+.ide img{ width:100%; height:auto; display:block; box-shadow:0 12px 24px -18px rgba(0,0,0,.5); }
+
+/* ================= logo: one mark, four colourways ================= */
+.lg{ margin:clamp(30px,4vw,48px) auto 0; max-width:1100px; }
+.lg .stage{ background:var(--bg-c,var(--maroon)); transition:background .6s ease; aspect-ratio:16 / 7; display:grid; place-items:center; box-shadow:0 20px 40px -26px rgba(0,0,0,.5); }
+.lg .mark{ width:78%; aspect-ratio:1134 / 460; background:url(nd/logos.webp) 0 var(--y,0%) / 100% 400% no-repeat; }
+.lg .sw{ display:flex; justify-content:center; gap:12px; margin-top:18px; }
+.lg .sw button{ width:34px; height:34px; border-radius:50%; border:2px solid transparent; background:var(--c); cursor:pointer; box-shadow:0 0 0 1px rgba(0,0,0,.15) inset; transition:transform .2s, border-color .2s; }
+.lg .sw button[aria-pressed="true"]{ border-color:var(--ink); transform:scale(1.12); }
+.lg .notes{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(14px,2vw,30px); margin-top:clamp(26px,3vw,40px); }
+.lg .notes b{ display:block; font:500 13.5px var(--font); color:var(--maroon); margin-bottom:4px; }
+.lg .notes span{ font:300 13.5px/1.6 var(--font); color:var(--ink); }
+
+/* ================= deliverables: shared ================= */
+.del{ margin-top:clamp(30px,4vw,48px); display:flex; flex-direction:column; align-items:center; }
+.ctl{ display:flex; gap:10px; justify-content:center; margin-top:20px; flex-wrap:wrap; }
+.ctl button{ border:1px solid var(--line); background:none; border-radius:30px; padding:9px 18px; font:400 13.5px var(--font); color:var(--ink); cursor:pointer; transition:background .25s; }
+.ctl button:hover{ background:rgba(0,0,0,.05); }
+.ctl button.pri{ background:var(--maroon); border-color:var(--maroon); color:var(--cream); }
+
+/* brochure: a real tri-fold. Panels hinge at the middle panel; closed shows the cover */
+.tri3{ --pw:min(27vw, 300px, 30vh); --ph:calc(var(--pw) * 1406 / (1988 / 3)); perspective:2400px; width:calc(var(--pw) * 3); height:var(--ph); }
+.tri3 .rig{ position:relative; width:100%; height:100%; transform-style:preserve-3d; transition:transform 1.1s cubic-bezier(.3,.7,.2,1); }
+.tri3.back .rig{ transform:rotateY(180deg); }
+.tri3 .p{ position:absolute; top:0; width:var(--pw); height:100%; transform-style:preserve-3d; transition:transform 1.1s cubic-bezier(.3,.7,.2,1); }
+.tri3 .p .fa{ position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; background:url(nd/brochure.webp) no-repeat; background-size:300% 200%; box-shadow:0 0 0 .5px rgba(0,0,0,.08); }
+.tri3 .p .fa.o{ transform:rotateY(180deg); }
+.tri3 .p1{ left:0; transform-origin:right center; }
+.tri3 .p2{ left:var(--pw); }
+.tri3 .p3{ left:calc(var(--pw) * 2); transform-origin:left center; }
+.tri3.closed .p3{ transform:rotateY(-180deg) translateZ(-1px); }
+.tri3.closed .p1{ transform:rotateY(180deg) translateZ(-4px); transition-delay:.35s; }
+.tri3:not(.closed) .p3{ transition-delay:.35s; }
+.tri3 .shadow{ position:absolute; left:0; right:0; bottom:-26px; height:26px; background:radial-gradient(50% 50% at 50% 50%, rgba(0,0,0,.25), rgba(0,0,0,0)); transition:left 1.1s, right 1.1s; }
+.tri3.closed .shadow{ left:33.3%; right:33.3%; }
+
+/* poster: a sheet that turns over */
+.post{ width:min(78vw, 480px, 74vh * 1167 / 1653); aspect-ratio:1167 / 1653; perspective:1800px; cursor:pointer; }
+.post .in{ display:block; position:relative; width:100%; height:100%; transform-style:preserve-3d; transition:transform 1s cubic-bezier(.3,.7,.2,1); }
+.post.flipped .in{ transform:rotateY(180deg); }
+.post .fa{ position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; background:url(nd/flyer.webp) 0 0 / 100% 200% no-repeat; box-shadow:0 24px 40px -24px rgba(0,0,0,.55); }
+.post .fa.o{ background-position:0 100%; transform:rotateY(180deg); }
+
+/* magazine: two leaves turning on the spine */
+.mag{ --pw:min(44vw, 520px, 74vh * 1241 / 1754); --ph:calc(var(--pw) * 1754 / 1241); width:calc(var(--pw) * 2); height:var(--ph); perspective:2600px; position:relative; transition:transform .9s cubic-bezier(.3,.7,.2,1); }
+.mag[data-s="0"]{ transform:translateX(calc(var(--pw) / -2)); }
+.mag[data-s="2"]{ transform:translateX(calc(var(--pw) / 2)); }
+.mag .leaf{ position:absolute; left:50%; top:0; width:var(--pw); height:100%; transform-origin:left center; transform-style:preserve-3d; transition:transform 1s cubic-bezier(.3,.7,.2,1); cursor:pointer; }
+.mag .leaf.t{ transform:rotateY(-180deg); }
+.mag .leaf .fa{ position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; background:#fff url(nd/magazine.webp) no-repeat; background-size:100% 400%; box-shadow:0 18px 34px -22px rgba(0,0,0,.5); }
+.mag .leaf .fa.o{ transform:rotateY(180deg); }
+.mag .leaf .fa::after{ content:""; position:absolute; inset:0; pointer-events:none; }
+.mag .leaf .fa:not(.o)::after{ background:linear-gradient(90deg, rgba(0,0,0,.18), rgba(0,0,0,0) 7%); }
+.mag .leaf .fa.o::after{ background:linear-gradient(270deg, rgba(0,0,0,.18), rgba(0,0,0,0) 7%); }
+.count{ font:500 12px var(--font); letter-spacing:.2em; color:var(--ink2); align-self:center; min-width:7em; text-align:center; }
+
+.dl{ display:grid; grid-template-columns:1fr; gap:clamp(90px,11vw,150px); }
+.dl > div{ display:flex; flex-direction:column; align-items:center; }
+.dl .k{ text-align:center; }
+
+/* ================= lightbox ================= */
+.lb{ position:fixed; inset:0; z-index:90; background:rgba(20,10,10,.92); display:flex; align-items:center; justify-content:center; padding:clamp(16px,4vw,60px); opacity:0; visibility:hidden; transition:opacity .35s, visibility .35s; cursor:zoom-out; }
+.lb.on{ opacity:1; visibility:visible; }
+.lb img{ max-width:100%; max-height:100%; width:auto; height:auto; box-shadow:0 20px 60px rgba(0,0,0,.6); }
+.lb .x{ position:absolute; top:16px; right:20px; color:#f4efe6; font:300 30px var(--font); background:none; border:0; cursor:pointer; }
+
+footer{ border-top:1px solid var(--line); color:var(--ink2); padding:20px var(--gutter); font:300 13px/1.5 var(--font); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:clamp(90px,10vw,140px); }
+footer a{ text-decoration:none; }
+
+@media (max-width:900px){
+  .about{ grid-template-columns:1fr; }
+  .visit{ grid-template-columns:repeat(2,minmax(0,1fr)); } .visit figure:last-child{ grid-column:1 / -1; } .visit figure:last-child img{ aspect-ratio:16 / 10; }
+  .lg .notes{ grid-template-columns:1fr; }
+  .dl{ grid-template-columns:1fr; }
+}
+@media (max-width:560px){
+  #nav .me span{ display:none; }
+  .ide{ grid-template-columns:1fr 1fr; } .ide figure:first-child{ grid-column:1 / -1; }
+  .ide.two{ grid-template-columns:1fr; }
+  .tri3{ --pw:29vw; }
+  .mag{ --pw:44vw; }
+  .about .regions{ grid-template-columns:1fr; }
+}
+@media (prefers-reduced-motion: reduce){ .rv{ opacity:1; transform:none; transition:none; } .tri3 *, .tri3 .rig, .post .in, .mag, .mag .leaf{ transition:none !important; } }
+</style>
+<style>
+/* key learnings: what each project taught */
+.kl{ padding:clamp(70px,8vw,110px) var(--gutter,clamp(18px,4vw,60px)) 0; }
+.kl > div{ max-width:1240px; margin:0 auto; display:grid; grid-template-columns:auto minmax(0,1fr); gap:10px clamp(20px,3vw,48px); align-items:center; border-top:1px solid rgba(42,39,35,.16); border-bottom:1px solid rgba(42,39,35,.16); padding:clamp(18px,2.2vw,26px) 0; }
+.kl p{ margin:0; font:500 11.5px "Poppins", system-ui, sans-serif; letter-spacing:.28em; text-transform:uppercase; color:#6b665e; white-space:nowrap; }
+.kl ul{ list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px 10px; }
+.kl li{ font:400 clamp(13px,1vw,14.5px)/1 "Poppins", system-ui, sans-serif; color:var(--kl,#2a2723); border:1px solid color-mix(in srgb, var(--kl,#2a2723) 45%, transparent); border-radius:30px; padding:9px 15px; }
+@media (max-width:700px){ .kl > div{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="ring" viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M10 24 C 4 10, 55 1, 88 9 C 104 15, 94 37, 50 36 C 16 36, 1 27, 16 13"/></symbol>
+</defs></svg>
+
+<nav id="nav" aria-label="Portfolio">
+  <a class="me" href="index.html#top"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 3 L23 8 L13 13 L3 8 Z M3 8 V18 L13 23 V13 M23 8 V18 L13 23" fill="none" stroke="#e5307a" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="3.5 2.8"/></svg><span>krishna</span></a>
+  <div class="links">
+    <div class="dd">
+      <button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-menu" style="--c:#1f84c6">projects<svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 L5 7 L8.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><svg class="r" aria-hidden="true"><use href="#ring"/></svg></button>
+      <div class="dd-menu" id="dd-menu">
+        <a href="sangath.html">print</a>
+        <a class="dd-sub" href="sangath.html">sangath</a>
+        <a class="dd-sub" href="sahyadri.html">textile sahyadri</a>
+        <a href="weave.html">weave</a>
+        <a class="dd-sub" href="weave.html">lilies</a>
+        <a href="embroidery.html">surface</a>
+        <a class="dd-sub" href="embroidery.html">parsi embroidery</a>
+        <a class="dd-sub" href="embellish.html">surface embellishment</a>
+        <a href="namda.html">visual</a>
+        <a class="dd-sub" href="namda.html">namda</a>
+      </div>
+    </div>
+    <a href="index.html#about" style="--c:#ef7a26">about<svg aria-hidden="true"><use href="#ring"/></svg></a>
+    <a href="index.html#contact" style="--c:#e5307a">contact<svg aria-hidden="true"><use href="#ring"/></svg></a>
+  </div>
+</nav>
+
+<main>
+<!-- ======================= LANDING ======================= -->
+<section id="hero" aria-labelledby="hero-h">
+  <div>
+    <h1 id="hero-h" class="vh">Namda, felted by Kutch</h1>
+    <div class="logo" role="img" aria-label="Namda logo: Felted by Kutch."></div>
+    <p class="k">craft branding · namda, kutch</p>
+    <p class="x">An identity for Kutch’s felt tradition, presented by Khamir</p>
+  </div>
+</section>
+
+
+<section class="kl" aria-label="Key learnings" style="--kl:#6a1c1d"><div><p>key learnings</p><ul><li>Translating craft visuals into logos</li><li>Craft identity development</li><li>Visual communication</li></ul></div></section>
+<!-- ======================= THE CRAFT + THE VISIT ======================= -->
+<section class="sec" id="craft">
+  <div class="wrap">
+    <h2 class="h rv">Namda</h2>
+    <p class="sub rv">a felt craft of Kutch</p>
+    <div class="about">
+      <div class="rv">
+        <p class="t">Namda is a traditional felt made by compressing wool with water, heat and pressure: no spinning, no weaving.</p>
+        <p class="t">Its popular origin goes back to Mughal times, when a craftsman named Nubi made a felted saddle pad to comfort Emperor Akbar’s horse. Across India it grew in different directions: embroidered and colourful in Kashmir, thick and utilitarian in Rajasthan, and in Kutch, dense mats made from indigenous sheep wool, desi oon, through simple, community-based techniques.</p>
+        <p class="t">In Kutch the craft is carried forward by the Pinjara and Mansuri communities. Only a handful of Namda artisans remain in the region.</p>
+        <div class="regions">
+          <div><b>Mundra</b><span>Coastal cluster where artisans prepare wool and felt it into sturdy bases</span></div>
+          <div><b>Nakhatrana</b><span>A strong craft community practising detailing and finishing</span></div>
+          <div><b>Gagodar</b><span>Felting continues in intimate family units, preserving older methods</span></div>
+        </div>
+      </div>
+      <figure class="rv"><img class="zoom" loading="lazy" src="nd/k5.webp" width="880" height="650" alt="A finished Namda: a cream felt with a felted motif of pink, orange, yellow, blue and green wool" data-zoom="nd/k5.webp"><figcaption class="cap"><b>The felted piece</b>Made during the Kutch visit</figcaption></figure>
+    </div>
+
+    <p class="k rv" style="text-align:center;margin-top:clamp(60px,7vw,100px)">the kutch visit · making a namda</p>
+    <div class="visit">
+      <figure class="rv"><img class="zoom" loading="lazy" src="nd/k6.webp" width="1280" height="960" alt="Hands preparing coloured wool on a clay pot" data-zoom="nd/k6.webp"><figcaption><b>01</b>Preparing the coloured wool</figcaption></figure>
+      <figure class="rv"><img class="zoom" loading="lazy" src="nd/k1.webp" width="1280" height="960" alt="A motif laid out in dyed wool on cloth" data-zoom="nd/k1.webp"><figcaption><b>02</b>Laying the motif in dyed wool</figcaption></figure>
+      <figure class="rv"><img class="zoom" loading="lazy" src="nd/k2.webp" width="1280" height="960" alt="Raw wool placed in a ring around the motif" data-zoom="nd/k2.webp"><figcaption><b>03</b>Desi oon spread around the design</figcaption></figure>
+      <figure class="rv"><img class="zoom" loading="lazy" src="nd/k3.webp" width="1280" height="960" alt="Raw wool layered over the motif" data-zoom="nd/k3.webp"><figcaption><b>04</b>Layer upon layer, in even sheets</figcaption></figure>
+      <figure class="rv"><img class="zoom" loading="lazy" src="nd/k4.webp" width="960" height="1080" alt="The motif fully covered with raw wool" data-zoom="nd/k4.webp"><figcaption><b>05</b>Covered, ready to be wet and rolled</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= IDEATION ======================= -->
+<section class="sec" id="ideation">
+  <div class="wrap">
+    <h2 class="h rv">Ideation</h2>
+    <p class="note rv">click any page to see it larger</p>
+    <div class="ide">
+      <figure class="rv"><img class="zoom" loading="lazy" src="nd/i-proc.webp" width="1060" height="1500" alt="Logo process: a collage of Namda pieces, concentric designs and triangular motifs" data-zoom="nd/i-proc.webp"><figcaption class="cap"><b>Process</b>Concentric designs and motifs drawn from the felts</figcaption></figure>
+      <figure class="rv"><img class="zoom" loading="lazy" src="nd/i-sk1.webp" width="1060" height="1500" alt="Logo ideation sketches in orange on maroon" data-zoom="nd/i-sk1.webp"><figcaption class="cap"><b>Logo ideations</b>Keywords, forms and palette</figcaption></figure>
+      <figure class="rv"><img class="zoom" loading="lazy" src="nd/i-sk2.webp" width="1060" height="1500" alt="Logo ideation sketches refining the NAMDA wordmark with triangles" data-zoom="nd/i-sk2.webp"><figcaption class="cap"><b>Refining the wordmark</b>The triangle takes over the A</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= LOGO ======================= -->
+<section class="sec" id="logo">
+  <div class="wrap">
+    <h2 class="h rv">Logo</h2>
+    <p class="sub rv">Felted by Kutch.</p>
+    <div class="lg rv">
+      <div class="stage"><div class="mark" role="img" aria-label="Namda logo"></div></div>
+      <div class="sw" role="group" aria-label="Colourways">
+        <button type="button" aria-pressed="true" aria-label="Maroon" style="--c:#6a1c1d" data-i="0" data-bg="#6a1c1d"></button>
+        <button type="button" aria-pressed="false" aria-label="Cream with maroon" style="--c:#f8debd;box-shadow:inset 0 0 0 9px #6a1c1d" data-i="1" data-bg="#f8debd"></button>
+        <button type="button" aria-pressed="false" aria-label="Green" style="--c:#25351a" data-i="2" data-bg="#25351a"></button>
+        <button type="button" aria-pressed="false" aria-label="Cream with green" style="--c:#f8debd;box-shadow:inset 0 0 0 9px #25351a" data-i="3" data-bg="#f8debd"></button>
+      </div>
+      <p class="note">choose a colourway</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= BROCHURE ======================= -->
+<section class="sec" id="brochure">
+  <div class="wrap">
+    <h2 class="h rv">Brochure</h2>
+    <p class="note rv">a tri-fold for the exhibition · open it, then turn it over</p>
+    <div class="del rv">
+      <div class="tri3 closed" data-tri>
+        <div class="rig">
+          <div class="p p1"><div class="fa i"></div><div class="fa o"></div></div>
+          <div class="p p2"><div class="fa i"></div><div class="fa o"></div></div>
+          <div class="p p3"><div class="fa i"></div><div class="fa o"></div></div>
+        </div>
+        <div class="shadow"></div>
+      </div>
+      <div class="ctl"><button type="button" class="pri" data-open>open</button><button type="button" data-turn>turn over</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= POSTER + MAGAZINE ======================= -->
+<section class="sec" id="print">
+  <div class="wrap">
+    <div class="dl">
+      <div>
+        <h2 class="h rv">Poster</h2>
+        <p class="note rv" style="margin-bottom:24px">click to turn it over</p>
+        <button type="button" class="post rv" aria-pressed="false" aria-label="Exhibition poster. Click to turn it over." style="border:0;padding:0;background:none"><span class="in"><span class="fa"></span><span class="fa o"></span></span></button>
+      </div>
+      <div>
+        <h2 class="h rv">Magazine</h2>
+        <p class="note rv" style="margin-bottom:24px">a four-page feature · click a page to turn it</p>
+        <div class="mag rv" data-s="0" data-mag>
+          <div class="leaf" style="z-index:2"><div class="fa"></div><div class="fa o"></div></div>
+          <div class="leaf" style="z-index:1"><div class="fa"></div><div class="fa o"></div></div>
+        </div>
+        <div class="ctl"><button type="button" data-prev aria-label="Previous pages">←</button><span class="count" aria-live="polite">page 1</span><button type="button" data-next aria-label="Next pages">→</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><span>Namda · Craft Branding · Krishna</span><a href="index.html#work">← back to projects</a></footer>
+
+<div class="lb" role="dialog" aria-modal="true" aria-label="Enlarged image"><button class="x" type="button" aria-label="Close">×</button><img alt=""></div>
+
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+(() => {
+  const dd = $('#nav .dd'), btn = $('.dd-btn', dd);
+  const set = o => { dd.classList.toggle('open', o); btn.setAttribute('aria-expanded', o); };
+  btn.addEventListener('click', e => { e.stopPropagation(); set(!dd.classList.contains('open')); });
+  document.addEventListener('click', e => { if (!dd.contains(e.target)) set(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+})();
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+$$('.rv').forEach(el => RM ? el.classList.add('in') : io.observe(el));
+
+/* logo colourways */
+(() => {
+  const st = $('.lg .stage'), mk = $('.lg .mark'), bs = $$('.lg .sw button');
+  bs.forEach(b => b.addEventListener('click', () => { bs.forEach(x => x.setAttribute('aria-pressed', x === b));
+    st.style.setProperty('--bg-c', b.dataset.bg); mk.style.setProperty('--y', (+b.dataset.i / 3 * 100) + '%'); }));
+})();
+
+/* brochure: page 1 of the PDF is the outside (inner flap · back · cover), page 2 the inside */
+(() => {
+  const t = $('[data-tri]');
+  const ps = ['.p1', '.p2', '.p3'];
+  ps.forEach((p, k) => {
+    $(`${p} .fa.i`, t).style.backgroundPosition = `${k * 50}% 100%`;          // inside: page 2, panels left to right
+    $(`${p} .fa.o`, t).style.backgroundPosition = `${(2 - k) * 50}% 0%`;      // outside: page 1, seen from behind
+  });
+  const ob = $('[data-open]'), tb = $('[data-turn]');
+  const sync = () => { const c = t.classList.contains('closed'), b = t.classList.contains('back');
+    ob.textContent = c ? 'open' : 'fold'; tb.textContent = b ? 'turn to the inside' : 'turn over'; };
+  ob.addEventListener('click', () => { t.classList.toggle('closed'); if (t.classList.contains('closed')) t.classList.remove('back'); sync(); });
+  tb.addEventListener('click', () => { t.classList.remove('closed'); t.classList.toggle('back'); sync(); });
+  t.addEventListener('click', () => { if (t.classList.contains('closed')) { t.classList.remove('closed'); sync(); } });
+  sync();
+})();
+
+/* poster */
+$$('.post').forEach(p => p.addEventListener('click', () => { const on = p.classList.toggle('flipped'); p.setAttribute('aria-pressed', on); }));
+
+/* magazine: leaf 1 = pages 1/2, leaf 2 = pages 3/4 */
+(() => {
+  const m = $('[data-mag]'), L = $$('.leaf', m), cnt = $('#print .count');
+  [[0, 3], [2, 1]].forEach(([a, b], k) => { $('.fa:not(.o)', L[k]).style.backgroundPosition = `0 ${a / 3 * 100}%`; $('.fa.o', L[k]).style.backgroundPosition = `0 ${b / 3 * 100}%`; });
+  let s = 0;
+  const go = n => { s = Math.max(0, Math.min(2, n)); m.dataset.s = s;
+    L.forEach((l, k) => { const turned = k < s; l.classList.toggle('t', turned); l.style.zIndex = turned ? 1 + k : 2 - k; });
+    cnt.textContent = ['page 1', 'pages 2–3', 'page 4'][s]; };
+  L.forEach((l, k) => l.addEventListener('click', () => go(l.classList.contains('t') ? k : k + 1)));
+  $('#print [data-prev]').addEventListener('click', () => go(s - 1)); $('#print [data-next]').addEventListener('click', () => go(s + 1));
+  go(0);
+})();
+
+/* lightbox */
+(() => {
+  const lb = $('.lb'), im = $('img', lb);
+  document.addEventListener('click', e => { const z = e.target.closest('[data-zoom]'); if (!z) return; im.src = z.dataset.zoom; im.alt = z.alt || ''; lb.classList.add('on'); });
+  lb.addEventListener('click', () => lb.classList.remove('on'));
+  addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); });
+})();
+})();
+</script>
+</body>
+</html>
